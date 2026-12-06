@@ -268,12 +268,25 @@ The site + dashboard need a host that runs **Node.js**. Static-only hosts can se
 
 ### Render
 
+The repo includes a `render.yaml` blueprint, so Render can create the service, disk and environment variable prompt automatically.
+
+**Blueprint (recommended):**
+
 1. Push the folder to a Git repository.
-2. Create a **Web Service** and connect the repo.
-3. Build command: `npm install` (there are no dependencies, so this is instant).
-4. Start command: `npm start`.
-5. Add environment variable `ADMIN_PASSWORD` = your strong password.
-6. Add a **persistent disk** mounted at `/opt/render/project/src/data` (or your app's `data` folder) so submissions survive restarts.
+2. In Render, choose **New → Blueprint** and connect the repo.
+3. Render reads `render.yaml` and asks for `ADMIN_PASSWORD`. Enter a strong password and apply.
+4. After the first deploy, open `https://<service-name>.onrender.com/admin`.
+
+A persistent disk requires a paid instance type (Starter or higher). Free web services use an ephemeral filesystem, so submissions would disappear on every restart or deploy. Attaching a disk also disables zero-downtime deploys, so expect a brief restart when you deploy.
+
+**Manual service setup:**
+
+1. Create a **Web Service** and connect the repo.
+2. Build command: `npm install` (there are no dependencies, so this is instant).
+3. Start command: `npm start`.
+4. Add environment variable `ADMIN_PASSWORD` = your strong password.
+5. Add a **persistent disk** mounted at `/opt/render/project/src/data` (or your app's `data` folder) so submissions survive restarts.
+6. Set the health check path to `/api/health`.
 7. After the first deploy, open `https://your-app.onrender.com/admin`.
 
 ### Railway
