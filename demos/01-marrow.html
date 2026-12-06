@@ -1,0 +1,2812 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Marrow — Wood-fired restaurant, Portland</title>
+  <meta name="description" content="Marrow is a small wood-fired restaurant in Portland. Seasonal plates, natural wine, an open flame and a room built for long evenings.">
+  <meta name="theme-color" content="#0b0907">
+  <meta property="og:title" content="Marrow — Cooked over fire, Portland">
+  <meta property="og:description" content="A small dining room, an open flame and a menu that follows the season. Wood fire, natural wine, no rush.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../assets/img/demos/marrow-fire.webp">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="../assets/img/demos/marrow-fire.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ============================================================
+       MARROW — design system
+       ============================================================ */
+    :root {
+      --ink: #0b0907;
+      --ink-2: #12100c;
+      --ink-3: #1a1611;
+      --paper: #efe6d4;
+      --paper-2: #e7dbc4;
+      --bone: #f4edde;
+      --ember: #c9552b;
+      --ember-2: #e0713f;
+      --gold: #c9a36a;
+      --muted-d: rgba(244, 237, 222, 0.58);
+      --muted-l: #6d6255;
+      --line-d: rgba(244, 237, 222, 0.14);
+      --line-l: rgba(11, 9, 7, 0.16);
+      --serif: "Bodoni Moda", Didot, "Times New Roman", serif;
+      --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+      --mono: "IBM Plex Mono", "Courier New", monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-2: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --nav-h: 92px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--ink);
+      color: var(--bone);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      font-weight: 400;
+      overflow-x: hidden;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.is-loading { overflow: hidden; }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: 0; cursor: pointer; }
+    ul, ol { list-style: none; }
+    ::selection { background: var(--ember); color: #fff; }
+    :focus-visible { outline: 2px solid var(--ember-2); outline-offset: 4px; }
+
+    .container { width: min(1560px, calc(100% - 96px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .label {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ember-2);
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ember-2);
+      display: inline-block; position: relative;
+    }
+    .dot::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%;
+      border: 1px solid var(--ember-2); opacity: 0.5;
+      animation: dotPulse 2.6s var(--ease-2) infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(0.7); opacity: 0.6; }
+      50% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .skip-link {
+      position: fixed; top: 14px; left: 14px; z-index: 12000;
+      padding: 12px 18px; background: var(--bone); color: var(--ink);
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; transform: translateY(-220%);
+      transition: transform 0.3s var(--ease);
+    }
+    .skip-link:focus { transform: none; }
+
+    /* ---------- Loader ---------- */
+    .loader {
+      position: fixed; inset: 0; z-index: 10000;
+      display: grid; place-items: center;
+      background: var(--ink); color: var(--bone);
+      transition: opacity 0.7s var(--ease), visibility 0.7s;
+    }
+    .loader.is-done { opacity: 0; visibility: hidden; }
+    .loader__inner { text-align: center; }
+    .loader__brand {
+      display: block; font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 4.6rem);
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .loader__brand sup { font-family: var(--sans); font-size: 0.14em; vertical-align: super; color: var(--ember-2); }
+    .loader__bar {
+      width: min(300px, 54vw); height: 1px; margin: 30px auto 14px;
+      background: var(--line-d); overflow: hidden;
+    }
+    .loader__bar span {
+      display: block; height: 100%; width: 0; background: var(--ember-2);
+      animation: loadbar 1s var(--ease) forwards;
+    }
+    .loader__meta {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--muted-d);
+    }
+    @keyframes loadbar { to { width: 100%; } }
+
+    /* ---------- Grain, progress, cursor ---------- */
+    .grain {
+      position: fixed; inset: 0; z-index: 9500; pointer-events: none;
+      opacity: 0.05; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    }
+    .progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 9800;
+      background: transparent; pointer-events: none;
+    }
+    .progress span {
+      display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--ember), var(--gold));
+    }
+    .cursor {
+      position: fixed; top: 0; left: 0; z-index: 9990; pointer-events: none;
+      display: none; border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .cursor--dot { width: 5px; height: 5px; background: var(--bone); }
+    .cursor--ring {
+      width: 38px; height: 38px; border: 1px solid var(--bone);
+      transition: width 0.35s var(--ease), height 0.35s var(--ease), opacity 0.3s, background 0.3s;
+      mix-blend-mode: difference;
+    }
+    .cursor--ring.is-active { width: 66px; height: 66px; background: rgba(244, 237, 222, 0.12); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 900;
+      transition: background 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+    }
+    .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: var(--line-d); opacity: 0; transition: opacity 0.5s;
+    }
+    .site-header.is-scrolled {
+      background: rgba(11, 9, 7, 0.74);
+      -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    }
+    .site-header.is-scrolled::after { opacity: 1; }
+    .header__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; min-height: var(--nav-h);
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand__mark {
+      width: 38px; height: 38px; border: 1px solid var(--line-d); border-radius: 50%;
+      display: grid; place-items: center; color: var(--ember-2); flex: 0 0 auto;
+      transition: border-color 0.4s, background 0.4s;
+    }
+    .brand:hover .brand__mark { border-color: var(--ember-2); background: rgba(201, 85, 43, 0.12); }
+    .brand__mark svg { width: 15px; height: 15px; }
+    .brand__word {
+      font-family: var(--serif); font-size: 1.65rem; font-weight: 500;
+      letter-spacing: 0.01em; line-height: 1;
+    }
+    .brand__word sup { font-family: var(--sans); font-size: 0.28em; vertical-align: super; color: var(--ember-2); }
+    .nav { display: flex; align-items: center; gap: 40px; }
+    .nav > a {
+      position: relative; padding: 8px 0;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(244, 237, 222, 0.78); transition: color 0.3s;
+    }
+    .nav > a::after {
+      content: ""; position: absolute; left: 0; bottom: 2px; width: 100%; height: 1px;
+      background: var(--ember-2); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .nav > a:hover { color: var(--bone); }
+    .nav > a:hover::after { transform: scaleX(1); }
+    .nav__foot { display: none; }
+    .header__actions { display: flex; align-items: center; gap: 12px; }
+    .header__cta-short { display: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 52px; padding: 0 26px; border: 1px solid var(--line-d); border-radius: 999px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
+      white-space: nowrap; transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .btn .ar { display: inline-block; transition: transform 0.35s var(--ease); }
+    .btn:hover .ar { transform: translate(3px, -3px); }
+    .btn--solid { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+    .btn--solid:hover { background: var(--ember); border-color: var(--ember); color: #fff; }
+    .btn--ghost { color: var(--bone); }
+    .btn--ghost:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+    .btn--ember { background: var(--ember); border-color: var(--ember); color: #fff; }
+    .btn--ember:hover { background: var(--bone); border-color: var(--bone); color: var(--ink); }
+    .btn--sm { min-height: 44px; padding: 0 20px; font-size: 10px; }
+    .btn--full { width: 100%; }
+
+    .menu-toggle {
+      width: 48px; height: 48px; border: 1px solid var(--line-d); border-radius: 50%;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      flex: 0 0 auto;
+    }
+    .menu-toggle span {
+      display: block; width: 18px; height: 1px; background: var(--bone);
+      transition: transform 0.3s var(--ease);
+    }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3px) rotate(-45deg); }
+
+    /* ---------- Reveal utilities ---------- */
+    .js [data-reveal] {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.9s var(--ease), transform 1s var(--ease);
+      transition-delay: var(--d, 0s);
+    }
+    .js [data-reveal="fade"] { transform: none; }
+    .js [data-reveal="mask"] { opacity: 1; transform: none; }
+    .js [data-reveal="mask"] .mask > span {
+      display: block; transform: translateY(112%);
+      transition: transform 1.05s var(--ease); transition-delay: var(--d, 0s);
+    }
+    .js [data-reveal].is-in { opacity: 1; transform: none; }
+    .js [data-reveal="mask"].is-in .mask > span { transform: none; }
+    .mask { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+
+    .media { position: relative; overflow: hidden; background: var(--ink-3); }
+    .media img { width: 100%; height: 100%; object-fit: cover; }
+    .room__media img[data-parallax],
+    .quote-break__media img[data-parallax],
+    .story__media img[data-parallax],
+    .sig__media img[data-parallax] { scale: 1.14; }
+    .media--portrait { aspect-ratio: 4 / 5; }
+    .media--tall { aspect-ratio: 3 / 4; }
+    .media--wide { aspect-ratio: 16 / 8; }
+
+    .s-light { background: var(--paper); color: var(--ink); }
+    .s-light .label { color: var(--ember); }
+    .s-light .muted { color: var(--muted-l); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 100svh; height: 100svh; display: flex; align-items: flex-end;
+      overflow: hidden; isolation: isolate;
+    }
+    .hero__media { position: absolute; inset: -2% -2% -2% -2%; z-index: 0; }
+    .hero__media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%;
+      filter: saturate(0.92) contrast(1.04) brightness(0.68);
+      transform: scale(1.16);
+      transition: transform 2.8s var(--ease), filter 2.8s ease;
+    }
+    .js .hero__media img { transform: scale(1.16); }
+    body.loaded .hero__media img { transform: scale(1); filter: saturate(0.98) contrast(1.05) brightness(0.76); }
+    .hero__scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(8, 6, 4, 0.94) 0%, rgba(8, 6, 4, 0.72) 34%, rgba(8, 6, 4, 0.12) 68%, rgba(8, 6, 4, 0.46) 100%),
+        linear-gradient(0deg, rgba(8, 6, 4, 0.97) 0%, rgba(8, 6, 4, 0.24) 44%, rgba(8, 6, 4, 0.38) 100%),
+        radial-gradient(120% 100% at 72% 42%, rgba(201, 85, 43, 0.14), transparent 62%);
+    }
+    .hero__embers { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+    .hero__grid {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      width: min(1560px, calc(100% - 96px)); margin: 0 auto;
+    }
+    .hero__grid i { border-left: 1px solid rgba(244, 237, 222, 0.07); }
+    .hero__grid i:last-child { border-right: 1px solid rgba(244, 237, 222, 0.07); }
+    .hero__inner { position: relative; z-index: 3; padding-top: calc(var(--nav-h) + 40px); }
+    .hero__top {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding-bottom: clamp(24px, 4.4vh, 52px);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 11px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.78);
+    }
+    .hero__top-right { color: rgba(244, 237, 222, 0.55); }
+
+    .hero__title {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(3.5rem, 10.7vw, 11.6rem);
+      line-height: 0.81; letter-spacing: -0.045em; text-transform: uppercase;
+    }
+    .hero__title .mask > span {
+      display: block; transform-origin: left top;
+      transition: transform 1.2s var(--ease);
+      transition-delay: calc(0.18s + var(--i) * 0.11s);
+    }
+    .js .hero__title .mask > span { transform: translateY(118%) rotate(1.4deg); }
+    body.loaded .hero__title .mask > span { transform: none; }
+    .hero__indent { padding-left: clamp(26px, 9vw, 190px); }
+    .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.3px rgba(244, 237, 222, 0.62);
+      text-stroke: 1.3px rgba(244, 237, 222, 0.62);
+    }
+    .hero__fire {
+      font-style: italic; text-transform: none; color: var(--ember-2);
+      font-size: 1.07em; letter-spacing: -0.06em;
+    }
+    .hero__fire .fin { color: var(--gold); font-style: normal; }
+
+    .hero__bottom {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+      margin-top: clamp(20px, 3.6vh, 40px);
+    }
+    .hero__lede {
+      max-width: 470px; font-size: clamp(1rem, 1.1vw, 1.16rem); line-height: 1.7;
+      color: rgba(244, 237, 222, 0.7);
+    }
+    .hero__lede strong { color: var(--bone); font-weight: 500; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero__facts {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      gap: 28px; align-items: end;
+      margin-top: clamp(24px, 4.4vh, 52px); padding: 22px 0 28px;
+      border-top: 1px solid var(--line-d);
+    }
+    .fact__k {
+      display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.46);
+    }
+    .fact__v {
+      display: block; margin-top: 7px; font-family: var(--serif);
+      font-size: clamp(1rem, 1.2vw, 1.2rem); line-height: 1.3;
+    }
+    .scroll-cue { display: flex; align-items: center; gap: 12px; color: rgba(244, 237, 222, 0.55); }
+    .scroll-cue span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; writing-mode: vertical-rl; }
+    .scroll-cue i { display: block; width: 1px; height: 58px; background: var(--line-d); position: relative; overflow: hidden; }
+    .scroll-cue i::after {
+      content: ""; position: absolute; left: 0; top: -100%; width: 100%; height: 60%;
+      background: var(--ember-2); animation: scrollLine 2.4s var(--ease-2) infinite;
+    }
+    @keyframes scrollLine { 0% { top: -60%; } 60%, 100% { top: 110%; } }
+
+    .hero__side {
+      position: absolute; right: 18px; top: 50%; z-index: 4;
+      transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.24em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.4);
+    }
+    .hero__badge {
+      position: absolute; right: clamp(18px, 5vw, 90px); top: clamp(215px, 33%, 430px); z-index: 4;
+      width: clamp(110px, 11vw, 156px); height: clamp(110px, 11vw, 156px);
+      display: grid; place-items: center; color: var(--bone);
+    }
+    .hero__badge svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 26s linear infinite; }
+    .hero__badge svg.ring text {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.34em;
+      text-transform: uppercase; fill: rgba(244, 237, 222, 0.68);
+    }
+    .hero__badge .flame {
+      width: 26px; height: 34px; color: var(--ember-2);
+      animation: flamePulse 2.8s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes flamePulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.08); opacity: 1; } }
+
+    /* ---------- Ticker ---------- */
+    .ticker {
+      background: var(--ember); color: var(--ink); overflow: hidden;
+      padding: 17px 0; border-top: 1px solid rgba(0, 0, 0, 0.18); border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+    }
+    .ticker__track { display: flex; width: max-content; animation: marquee 44s linear infinite; }
+    .ticker:hover .ticker__track { animation-play-state: paused; }
+    .ticker__group { display: flex; align-items: center; gap: 30px; padding-right: 30px; }
+    .ticker__group span {
+      font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 2.1vw, 1.8rem);
+      font-weight: 500; letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .ticker__group i { font-style: normal; font-size: 0.72em; opacity: 0.5; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- Section scaffolding ---------- */
+    .section { padding: clamp(86px, 11vw, 176px) 0; position: relative; }
+    #room, #signatures, #menu, #story, #press, #visit, #book-form { scroll-margin-top: calc(var(--nav-h) + 6px); }
+    .s-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 30px;
+      padding-bottom: clamp(36px, 5vw, 74px);
+    }
+    .display {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.9rem, 6.2vw, 6.6rem);
+      line-height: 0.95; letter-spacing: -0.035em;
+    }
+    .display em { font-style: italic; color: var(--ember); }
+    .display .outline { color: transparent; -webkit-text-stroke: 1px currentColor; }
+    .lede {
+      max-width: 600px; font-size: clamp(1rem, 1.15vw, 1.16rem);
+      line-height: 1.75; color: var(--muted-d);
+    }
+    .s-light .lede { color: var(--muted-l); }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 12px; padding-bottom: 5px;
+      border-bottom: 1px solid currentColor;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.13em; text-transform: uppercase;
+    }
+    .text-link .ar { transition: transform 0.35s var(--ease); }
+    .text-link:hover .ar { transform: translate(3px, -3px); }
+
+    /* ---------- Room / intro ---------- */
+    .room { overflow: hidden; }
+    .room__grid {
+      display: grid; grid-template-columns: 1.22fr 0.78fr;
+      gap: clamp(40px, 7vw, 120px); align-items: end;
+    }
+    .room__copy .display { max-width: 900px; }
+    .room__copy .lede { margin-top: clamp(26px, 3vw, 44px); max-width: 620px; }
+    .room__copy p + p { margin-top: 18px; }
+    .room__copy .text-link { margin-top: 34px; color: var(--ink); }
+    .room__facts { border-top: 1px solid var(--line-l); }
+    .room__fact {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 22px;
+      padding: 19px 0; border-bottom: 1px solid var(--line-l);
+    }
+    .room__fact span {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted-l);
+    }
+    .room__fact strong {
+      font-family: var(--serif); font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+      letter-spacing: -0.01em; text-align: right;
+    }
+    .room__figure { position: relative; margin-top: clamp(48px, 7vw, 100px); }
+    .room__media { aspect-ratio: 16 / 7.4; overflow: hidden; background: var(--ink-3); }
+    .room__media img {
+      width: 100%; height: 116%; object-fit: cover; object-position: center;
+      will-change: transform;
+    }
+    .room__caption {
+      position: absolute; right: 0; bottom: 0; max-width: 340px;
+      background: var(--ink); color: var(--bone); padding: 26px 30px;
+    }
+    .room__caption span {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ember-2);
+    }
+    .room__caption p { margin-top: 8px; font-family: var(--serif); font-size: 1.18rem; line-height: 1.35; }
+    .room__stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line-l); border: 1px solid var(--line-l); margin-top: 24px;
+    }
+    .stat { background: var(--paper); padding: clamp(22px, 3vw, 40px); }
+    .stat__num {
+      display: flex; align-items: flex-start; gap: 4px;
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.2vw, 4.2rem);
+      line-height: 0.9; letter-spacing: -0.04em;
+    }
+    .stat__num small { font-family: var(--mono); font-size: 0.24em; letter-spacing: 0.05em; margin-top: 0.55em; }
+    .stat__lbl {
+      display: block; margin-top: 12px; font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-l);
+    }
+
+    /* ---------- Signature dishes ---------- */
+    .signatures { position: relative; overflow: hidden; }
+    .sig-ghost {
+      position: absolute; top: 4%; right: -3%; font-family: var(--serif);
+      font-size: clamp(12rem, 32vw, 38rem); line-height: 0.7; letter-spacing: -0.07em;
+      color: transparent; -webkit-text-stroke: 1px rgba(244, 237, 222, 0.055);
+      pointer-events: none; user-select: none;
+    }
+    .sig-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr 1fr;
+      gap: clamp(18px, 2.4vw, 38px); align-items: start; position: relative; z-index: 2;
+    }
+    .sig:nth-child(2) { margin-top: clamp(40px, 6vw, 96px); }
+    .sig:nth-child(3) { margin-top: clamp(12px, 2vw, 30px); }
+    .sig__link { display: block; }
+    .sig__media { aspect-ratio: 3 / 4; overflow: hidden; background: var(--ink-3); }
+    .sig__media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 1.1s var(--ease), filter 0.7s ease;
+      filter: saturate(0.96);
+    }
+    .sig__link:hover .sig__media img { transform: scale(1.055); filter: saturate(1.05) brightness(1.04); }
+    .sig__top {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 16px 0 12px; border-bottom: 1px solid var(--line-d);
+    }
+    .sig__top span {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.56);
+    }
+    .sig__top .price { color: var(--ember-2); font-size: 12px; }
+    .sig h3 {
+      margin-top: 16px; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.55rem, 2.4vw, 2.25rem); line-height: 1.05; letter-spacing: -0.025em;
+    }
+    .sig p { margin-top: 9px; max-width: 420px; color: var(--muted-d); font-size: 0.95rem; line-height: 1.6; }
+    .sig__cta {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 16px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.13em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.7);
+      transition: color 0.3s, gap 0.35s var(--ease);
+    }
+    .sig__link:hover .sig__cta { color: var(--ember-2); gap: 15px; }
+    .sig-nav { display: none; }
+
+    .tasting-banner {
+      position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center;
+      gap: 30px; margin-top: clamp(60px, 8vw, 116px); padding: clamp(28px, 4vw, 52px);
+      border: 1px solid var(--line-d);
+      background:
+        radial-gradient(90% 160% at 100% 50%, rgba(201, 85, 43, 0.18), transparent 60%),
+        var(--ink-2);
+    }
+    .tasting-banner .label { font-size: 10px; }
+    .tasting-banner h3 {
+      margin-top: 12px; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.9rem, 3.6vw, 3.4rem); line-height: 1; letter-spacing: -0.03em;
+    }
+    .tasting-banner h3 em { color: var(--ember-2); font-style: italic; }
+    .tasting-banner p { margin-top: 10px; color: var(--muted-d); font-size: 0.95rem; }
+    .tasting-banner__side { text-align: right; }
+    .tasting-banner__price {
+      font-family: var(--serif); font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+      line-height: 1;
+    }
+    .tasting-banner__price small {
+      display: block; margin-top: 6px; font-family: var(--mono); font-size: 9px;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-d);
+    }
+    .tasting-banner__side .btn { margin-top: 20px; }
+
+    /* ---------- Quote break ---------- */
+    .quote-break {
+      position: relative; min-height: 76svh; display: flex; align-items: flex-end;
+      overflow: hidden; background: var(--ink);
+    }
+    .quote-break__media { position: absolute; inset: -12% 0; z-index: 0; }
+    .quote-break__media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
+      filter: brightness(0.72) saturate(0.95); will-change: transform;
+    }
+    .quote-break__scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(0deg, rgba(8, 6, 4, 0.95) 0%, rgba(8, 6, 4, 0.3) 55%, rgba(8, 6, 4, 0.5) 100%),
+        linear-gradient(90deg, rgba(8, 6, 4, 0.55), transparent 70%);
+    }
+    .quote-break__inner { position: relative; z-index: 2; padding: clamp(80px, 10vw, 150px) 0; }
+    .quote-break blockquote {
+      max-width: 1180px; margin-top: 22px; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.3rem, 5.4vw, 5.6rem); line-height: 1.02; letter-spacing: -0.04em;
+    }
+    .quote-break blockquote em { color: var(--ember-2); font-style: italic; }
+    .quote-break__meta {
+      display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 30px;
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.55);
+    }
+
+    /* ---------- Menu ---------- */
+    .menu { position: relative; background: var(--ink-2); color: var(--bone); overflow: hidden; }
+    .menu__ghost {
+      position: absolute; top: 0; right: -1%; font-family: var(--serif);
+      font-size: clamp(10rem, 28vw, 32rem); line-height: 0.72; letter-spacing: -0.07em;
+      color: transparent; -webkit-text-stroke: 1px rgba(244, 237, 222, 0.05);
+      pointer-events: none; user-select: none;
+    }
+    .menu__intro { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: end; }
+    .menu__intro .lede { color: rgba(244, 237, 222, 0.6); }
+    .menu__grid {
+      display: grid; grid-template-columns: 300px minmax(0, 1fr);
+      gap: clamp(38px, 5vw, 76px); margin-top: clamp(44px, 6vw, 76px);
+      position: relative; z-index: 2; align-items: start;
+    }
+    .menu__rail { position: sticky; top: calc(var(--nav-h) + 28px); align-self: start; }
+    .menu__rail-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line-d);
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.5);
+    }
+    .menu__rail-head b { color: var(--ember-2); font-weight: 400; }
+    .menu-tabs { display: flex; flex-direction: column; }
+    .menu-tab {
+      display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px;
+      padding: 13px 0; border-bottom: 1px solid var(--line-d); text-align: left;
+      color: rgba(244, 237, 222, 0.5);
+      transition: color 0.3s, padding 0.4s var(--ease), background 0.3s;
+    }
+    .menu-tab:hover { color: var(--bone); padding-left: 7px; }
+    .menu-tab[aria-selected="true"] { color: var(--ember-2); padding-left: 7px; }
+    .menu-tab__idx { font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em; opacity: 0.7; }
+    .menu-tab__name { font-family: var(--serif); font-size: clamp(1.1rem, 1.4vw, 1.42rem); line-height: 1.1; letter-spacing: -0.01em; }
+    .menu-tab__count { font-family: var(--mono); font-size: 9px; opacity: 0.55; }
+    .menu__tasting {
+      margin-top: 26px; padding: 24px;
+      border: 1px solid var(--line-d);
+      background: linear-gradient(158deg, rgba(201, 85, 43, 0.17), transparent 64%);
+    }
+    .menu__tasting .label { font-size: 9px; }
+    .menu__tasting h4 {
+      margin-top: 10px; font-family: var(--serif); font-weight: 400;
+      font-size: 1.55rem; line-height: 1.08; letter-spacing: -0.02em;
+    }
+    .menu__tasting p { margin-top: 7px; font-size: 0.82rem; line-height: 1.55; color: rgba(244, 237, 222, 0.55); }
+    .menu__tasting .price {
+      display: block; margin-top: 12px; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.1em; color: var(--bone);
+    }
+    .menu__tasting .text-link { margin-top: 15px; font-size: 9px; color: var(--ember-2); border-color: rgba(224, 113, 63, 0.5); }
+
+    .menu__main {
+      display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 3.8vw, 58px); align-items: start;
+    }
+    .menu__feature { position: sticky; top: calc(var(--nav-h) + 28px); }
+    .menu__feature-media {
+      position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink-3);
+    }
+    .menu__feature-media img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: opacity 0.35s ease, transform 1s var(--ease);
+    }
+    .menu__feature.is-swapping .menu__feature-media img { opacity: 0; transform: scale(1.04); }
+    .menu__feature-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(8, 6, 4, 0.55), transparent 48%);
+      pointer-events: none;
+    }
+    .menu__feature-label {
+      position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    }
+    .menu__feature-label span {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.8);
+    }
+    .menu__feature-label i {
+      width: 34px; height: 34px; border: 1px solid rgba(244, 237, 222, 0.35);
+      border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px;
+    }
+    .menu__feature-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding-top: 13px; font-family: var(--mono); font-size: 9px;
+      letter-spacing: 0.13em; text-transform: uppercase; color: rgba(244, 237, 222, 0.4);
+    }
+
+    .menu__panel { min-height: 620px; }
+    .menu__panel[hidden] { display: none; }
+    .menu__panel-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line-d);
+    }
+    .menu__panel-head h3 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2rem, 3.4vw, 3.2rem); line-height: 0.98; letter-spacing: -0.03em;
+    }
+    .menu__panel-head span {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--ember-2); white-space: nowrap;
+    }
+    .menu__panel-intro {
+      max-width: 540px; margin-top: 20px; margin-bottom: 8px;
+      color: rgba(244, 237, 222, 0.55); font-size: 0.94rem; line-height: 1.65;
+    }
+    .menu__items { margin-top: 12px; }
+    .menu-item { padding: 21px 0; border-bottom: 1px solid var(--line-d); }
+    .menu-item__row { display: flex; align-items: baseline; gap: 14px; }
+    .menu-item__name {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.3rem, 1.7vw, 1.62rem); line-height: 1.15; letter-spacing: -0.015em;
+    }
+    .menu-item__dots {
+      flex: 1 1 auto; border-bottom: 1px dotted rgba(244, 237, 222, 0.22);
+      transform: translateY(-5px); min-width: 16px;
+    }
+    .menu-item__price {
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+      color: var(--ember-2); white-space: nowrap;
+    }
+    .menu-item p {
+      max-width: 470px; margin-top: 6px; color: rgba(244, 237, 222, 0.5);
+      font-size: 0.92rem; line-height: 1.55;
+    }
+    .tag {
+      display: inline-block; margin-left: 7px; padding: 1px 5px;
+      border: 1px solid rgba(244, 237, 222, 0.22); border-radius: 3px;
+      font-family: var(--mono); font-size: 8px; letter-spacing: 0.06em;
+      vertical-align: 0.28em; color: rgba(244, 237, 222, 0.5);
+    }
+    .tag--sig { border-color: var(--ember-2); color: var(--ember-2); }
+    .menu__note {
+      margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line-d);
+      color: rgba(244, 237, 222, 0.52); font-family: var(--mono);
+      font-size: 9px; line-height: 1.8; letter-spacing: 0.03em;
+    }
+    .menu__note strong { color: var(--bone); font-weight: 500; }
+    .js .menu__panel.is-in .menu-item { animation: itemIn 0.65s var(--ease) both; }
+    .js .menu__panel.is-in .menu-item:nth-child(2) { animation-delay: 0.05s; }
+    .js .menu__panel.is-in .menu-item:nth-child(3) { animation-delay: 0.1s; }
+    .js .menu__panel.is-in .menu-item:nth-child(4) { animation-delay: 0.15s; }
+    .js .menu__panel.is-in .menu-item:nth-child(5) { animation-delay: 0.2s; }
+    @keyframes itemIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ---------- Story / chef ---------- */
+    .story { overflow: hidden; }
+    .story__grid {
+      display: grid; grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(40px, 7vw, 116px); align-items: center;
+    }
+    .story__media { position: relative; }
+    .story__frame {
+      position: absolute; inset: 26px -26px -26px 26px;
+      border: 1px solid var(--line-l); pointer-events: none;
+    }
+    .story__media .media { aspect-ratio: 4 / 5; position: relative; z-index: 1; }
+    .story__media img { filter: saturate(0.95); }
+    .story__stamp {
+      position: absolute; left: clamp(-18px, -2vw, -42px); bottom: 38px; z-index: 2;
+      width: 124px; height: 124px; border-radius: 50%; background: var(--ember);
+      color: #fff; display: grid; place-items: center; text-align: center;
+      padding: 12px;
+      font-family: var(--mono); font-size: 7.5px; letter-spacing: 0.14em;
+      line-height: 1.55; text-transform: uppercase; transform: rotate(-12deg);
+    }
+    .story__stamp b { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: 0; line-height: 1; }
+    .story__copy .display { max-width: 700px; font-size: clamp(2.7rem, 5vw, 5.4rem); }
+    .story__copy > p { margin-top: 30px; max-width: 600px; color: var(--muted-l); font-size: 1rem; line-height: 1.75; }
+    .story__sign {
+      display: flex; align-items: center; gap: 18px; margin-top: 30px;
+      padding-top: 24px; border-top: 1px solid var(--line-l);
+    }
+    .story__sign span {
+      font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+      line-height: 1; color: var(--ember);
+    }
+    .story__sign small {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--muted-l); line-height: 1.7;
+    }
+    .principles { margin-top: 34px; border-top: 1px solid var(--line-l); }
+    .principles li {
+      display: grid; grid-template-columns: 42px 1fr; gap: 16px;
+      padding: 17px 0; border-bottom: 1px solid var(--line-l);
+    }
+    .principles li > span {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+      color: var(--ember); padding-top: 4px;
+    }
+    .principles strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 1.16rem; letter-spacing: -0.01em; }
+    .principles small { display: block; margin-top: 3px; color: var(--muted-l); font-size: 0.86rem; line-height: 1.5; }
+
+    /* ---------- Press + sourcing ---------- */
+    .press { background: var(--ink); overflow: hidden; }
+    .press__head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: end; }
+    .press__head .lede { color: var(--muted-d); }
+    .press__stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+      background: var(--line-d); border: 1px solid var(--line-d);
+      margin-top: clamp(44px, 6vw, 76px);
+    }
+    .press__stat { background: var(--ink); padding: clamp(24px, 3.4vw, 48px); }
+    .press__stat .stat__num { color: var(--bone); }
+    .press__stat .stat__lbl { color: rgba(244, 237, 222, 0.45); }
+    .press__quotes {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px);
+      margin-top: clamp(56px, 8vw, 110px);
+    }
+    .press__quote { border-top: 1px solid var(--line-d); padding-top: 22px; }
+    .press__quote .mark { display: block; width: 40px; height: 40px; color: var(--ember-2); transform: scaleY(-1); }
+    .press__quote blockquote {
+      margin-top: 16px; font-family: var(--serif); font-weight: 400;
+      font-size: clamp(1.35rem, 2vw, 1.72rem); line-height: 1.3; letter-spacing: -0.015em;
+    }
+    .press__quote cite {
+      display: block; margin-top: 18px; font-style: normal;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.45);
+    }
+    .press__logos {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 18px 40px; margin-top: clamp(50px, 7vw, 90px); padding-top: 26px;
+      border-top: 1px solid var(--line-d);
+      font-family: var(--serif); font-size: clamp(1rem, 1.35vw, 1.2rem);
+      color: rgba(244, 237, 222, 0.42);
+    }
+
+    /* ---------- Visit / reservation ---------- */
+    .visit { background: var(--paper); color: var(--ink); overflow: hidden; }
+    .visit__grid {
+      display: grid; grid-template-columns: 1fr 0.95fr;
+      gap: clamp(40px, 7vw, 104px); align-items: start;
+    }
+    .visit__info .display { max-width: 680px; }
+    .visit__details {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px;
+      margin-top: clamp(34px, 4vw, 54px);
+    }
+    .visit__detail span {
+      display: block; font-family: var(--mono); font-size: 9px;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--ember);
+    }
+    .visit__detail p, .visit__detail a {
+      display: block; margin-top: 7px; font-family: var(--serif);
+      font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.42; letter-spacing: -0.01em;
+    }
+    .visit__detail a { border-bottom: 1px solid var(--line-l); width: fit-content; }
+    .visit__detail a:hover { color: var(--ember); border-color: var(--ember); }
+    .visit__actions { display: none; }
+    .map__link { display: none; }
+    .map {
+      position: relative; margin-top: clamp(32px, 4vw, 48px); aspect-ratio: 16 / 8;
+      background: var(--ink); color: var(--bone); overflow: hidden;
+    }
+    .map__grid {
+      position: absolute; inset: 0; opacity: 0.55;
+      background-image:
+        linear-gradient(rgba(244, 237, 222, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 237, 222, 0.1) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .map__road {
+      position: absolute; background: rgba(244, 237, 222, 0.14);
+    }
+    .map__road--h { left: -10%; right: -10%; top: 58%; height: 2px; transform: rotate(-7deg); }
+    .map__road--v { top: -10%; bottom: -10%; left: 38%; width: 2px; transform: rotate(9deg); }
+    .map__river {
+      position: absolute; right: -6%; top: -10%; width: 42%; height: 130%;
+      border-left: 26px solid rgba(201, 85, 43, 0.16); border-radius: 50%;
+      transform: rotate(16deg);
+    }
+    .map__pin {
+      position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
+      display: grid; place-items: center; width: 58px; height: 58px;
+      border: 1px solid var(--ember-2); border-radius: 50%; color: var(--ember-2);
+      background: rgba(11, 9, 7, 0.6);
+    }
+    .map__pin::before, .map__pin::after {
+      content: ""; position: absolute; background: rgba(224, 113, 63, 0.4);
+    }
+    .map__pin::before { width: 1px; height: 150vh; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .map__pin::after { height: 1px; width: 150vw; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+    .map__pin svg { width: 18px; height: 18px; position: relative; z-index: 1; }
+    .map__meta {
+      position: absolute; left: 18px; bottom: 16px; z-index: 2;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.6); line-height: 1.8;
+    }
+    .map__meta b { display: block; color: var(--bone); font-weight: 500; }
+
+    .book {
+      position: relative; background: var(--ink); color: var(--bone);
+      padding: clamp(28px, 3.4vw, 50px);
+      box-shadow: 0 50px 100px -40px rgba(11, 9, 7, 0.55);
+    }
+    .book::before {
+      content: ""; position: absolute; inset: 12px; border: 1px solid rgba(244, 237, 222, 0.08);
+      pointer-events: none;
+    }
+    .book__head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--line-d); position: relative;
+    }
+    .book__head h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 2.6vw, 2.3rem); line-height: 1; letter-spacing: -0.02em; }
+    .book__head span {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ember-2); white-space: nowrap;
+    }
+    .book__body { display: grid; gap: 18px; margin-top: 24px; position: relative; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .field { display: grid; gap: 7px; }
+    .field label {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.55);
+    }
+    .field label span { text-transform: none; letter-spacing: 0; opacity: 0.6; }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 46px; padding: 10px 0; border: 0;
+      border-bottom: 1px solid var(--line-d); border-radius: 0;
+      background: transparent; color: var(--bone); font-size: 1rem; outline: none;
+      color-scheme: dark; transition: border-color 0.3s;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(244, 237, 222, 0.3); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ember-2); }
+    .field select option { background: var(--ink); color: var(--bone); }
+    .field.is-prefilled select { animation: fieldFlash 1.4s var(--ease) both; }
+    @keyframes fieldFlash { 0% { background: rgba(201, 85, 43, 0.22); } 100% { background: transparent; } }
+    .book__foot { margin-top: 6px; }
+    .form-note {
+      margin-top: 13px; font-family: var(--mono); font-size: 9px;
+      line-height: 1.8; letter-spacing: 0.03em; color: rgba(244, 237, 222, 0.4);
+    }
+    .form-status {
+      min-height: 1.4em; margin-top: 10px; font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember-2);
+    }
+
+    .faq { margin-top: clamp(56px, 8vw, 104px); border-top: 1px solid var(--line-l); }
+    .faq details { border-bottom: 1px solid var(--line-l); }
+    .faq summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 22px 0; font-family: var(--serif); font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+      letter-spacing: -0.01em; cursor: pointer; list-style: none;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+"; font-family: var(--sans); font-size: 1.2rem; font-weight: 300;
+      color: var(--ember); transition: transform 0.3s var(--ease);
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p {
+      max-width: 760px; padding-bottom: 24px; color: var(--muted-l);
+      font-size: 0.96rem; line-height: 1.7;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--ink); color: var(--bone); padding: clamp(60px, 8vw, 108px) 0 28px; overflow: hidden; }
+    .footer__giant {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px;
+      border-bottom: 1px solid var(--line-d); padding-bottom: 26px;
+    }
+    .footer__giant span {
+      font-family: var(--serif); font-size: clamp(5rem, 18.5vw, 19rem);
+      line-height: 0.76; letter-spacing: -0.07em; font-weight: 400;
+    }
+    .footer__giant em { color: var(--ember-2); font-style: italic; }
+    .footer__giant sup { font-family: var(--sans); font-size: 0.1em; vertical-align: super; color: var(--ember-2); }
+    .footer__grid {
+      display: grid; grid-template-columns: 1.5fr 0.6fr 0.6fr 0.7fr;
+      gap: clamp(28px, 4vw, 60px); padding: clamp(40px, 5vw, 64px) 0;
+    }
+    .footer__col h3 {
+      margin-bottom: 14px; font-family: var(--mono); font-size: 9px;
+      letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 237, 222, 0.45);
+    }
+    .footer__col a, .footer__col span {
+      display: block; padding: 4px 0; font-size: 0.94rem;
+      color: rgba(244, 237, 222, 0.72); transition: color 0.3s;
+    }
+    .footer__col a:hover { color: var(--ember-2); }
+    .footer__blurb { max-width: 340px; color: rgba(244, 237, 222, 0.55); font-size: 0.95rem; line-height: 1.7; }
+    .newsletter {
+      display: flex; align-items: center; gap: 12px; margin-top: 22px;
+      max-width: 360px; border-bottom: 1px solid var(--line-d);
+    }
+    .newsletter input {
+      flex: 1; min-width: 0; padding: 12px 0; background: none; border: 0;
+      color: var(--bone); font-size: 0.95rem; outline: none;
+    }
+    .newsletter input::placeholder { color: rgba(244, 237, 222, 0.35); }
+    .newsletter button {
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--ember-2);
+      white-space: nowrap; flex: 0 0 auto;
+    }
+    .newsletter-status {
+      min-height: 1.4em; margin-top: 8px; font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.08em; color: var(--gold);
+    }
+    .footer__bottom {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding-top: 22px; border-top: 1px solid var(--line-d);
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.38);
+    }
+    .footer__bottom a:hover { color: var(--ember-2); }
+
+    /* ---------- Floating bits ---------- */
+    .demo-chip {
+      position: fixed; left: 22px; bottom: 22px; z-index: 850;
+      display: inline-flex; align-items: center; gap: 9px; padding: 9px 14px;
+      border: 1px solid var(--line-d); border-radius: 999px;
+      background: rgba(11, 9, 7, 0.62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(244, 237, 222, 0.55);
+      opacity: 0.55; transition: opacity 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .demo-chip:hover { opacity: 1; color: var(--bone); border-color: var(--ember-2); }
+    .mobile-cta {
+      position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 840;
+      display: none; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 10px 10px 20px; border: 1px solid var(--line-d); border-radius: 999px;
+      background: rgba(11, 9, 7, 0.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      color: var(--bone); box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
+      opacity: 0; transform: translateY(18px); pointer-events: none;
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+    }
+    .mobile-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+    .nav-open .mobile-cta { opacity: 0; transform: translateY(18px); pointer-events: none; }
+    .mobile-cta span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .mobile-cta small { display: block; margin-top: 3px; font-family: var(--mono); font-size: 8px; letter-spacing: 0.08em; color: rgba(244, 237, 222, 0.5); text-transform: uppercase; }
+    .mobile-cta .btn { min-height: 42px; padding: 0 18px; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1240px) {
+      .container { width: calc(100% - 72px); }
+      .hero__grid { width: calc(100% - 72px); }
+      .menu__grid { grid-template-columns: 260px minmax(0, 1fr); }
+    }
+
+    @media (max-width: 1100px) {
+      .menu__grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+      .menu__rail, .menu__main { min-width: 0; }
+      .menu__rail { position: static; }
+      .menu-tabs-wrap { position: relative; min-width: 0; max-width: 100%; }
+      .menu-tabs {
+        flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 12px;
+        border-bottom: 1px solid var(--line-d); scrollbar-width: none;
+        max-width: 100%;
+      }
+      .menu-tabs::-webkit-scrollbar { display: none; }
+      .menu-tab {
+        grid-template-columns: auto auto; gap: 8px; padding: 10px 16px;
+        border: 1px solid var(--line-d); border-radius: 999px; white-space: nowrap;
+      }
+      .menu-tab:hover, .menu-tab[aria-selected="true"] { padding-left: 16px; }
+      .menu-tab[aria-selected="true"] { background: var(--ember); border-color: var(--ember); color: #fff; }
+      .menu-tab__idx { display: none; }
+      .menu-tab__name { font-size: 1rem; }
+      .menu__tasting { display: none; }
+      .menu__main { grid-template-columns: 1fr; }
+      .menu__feature { position: relative; top: auto; }
+      .menu__feature-media { aspect-ratio: 16 / 9; }
+      .menu__panel { min-height: 0; }
+      .menu__ghost { font-size: clamp(8rem, 26vw, 18rem); }
+      .menu__intro { grid-template-columns: 1fr; gap: 24px; }
+      .story__grid { grid-template-columns: 1fr 1.1fr; gap: 42px; }
+    }
+
+    @media (max-width: 980px) {
+      :root { --nav-h: 78px; }
+      .container, .hero__grid { width: calc(100% - 48px); }
+      .nav {
+        position: fixed; inset: 0; z-index: 880;
+        display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+        gap: 0; padding: calc(var(--nav-h) + 40px) 30px 40px;
+        background: var(--ink); color: var(--bone);
+        opacity: 0; visibility: hidden; transform: translateY(-10px);
+        transition: opacity 0.35s var(--ease), transform 0.4s var(--ease), visibility 0.4s;
+        overflow-y: auto;
+      }
+      .nav.is-open { opacity: 1; visibility: visible; transform: none; }
+      .site-header .brand, .site-header .header__actions { position: relative; z-index: 890; }
+      .nav > a {
+        width: 100%; padding: 14px 0; border-bottom: 1px solid var(--line-d);
+        font-family: var(--serif); font-size: clamp(2.2rem, 8vw, 3.4rem);
+        letter-spacing: -0.03em; text-transform: none; color: var(--bone);
+      }
+      .nav > a::after { display: none; }
+      .nav__foot { display: block; margin-top: 32px; }
+      .nav__foot p { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(244, 237, 222, 0.5); line-height: 1.9; }
+      .nav__foot .btn { margin-top: 18px; }
+      body.nav-open { overflow: hidden; }
+      .menu-toggle { display: flex; }
+      .header__actions .btn { display: none; }
+      .hero__top-right, .hero__side, .hero__badge { display: none; }
+      .hero__facts { grid-template-columns: 1fr 1fr; }
+      .hero__facts .scroll-cue { display: none; }
+      .room__grid { grid-template-columns: 1fr; gap: 40px; }
+      .room__facts { max-width: 560px; }
+      .room__stats { grid-template-columns: 1fr 1fr; }
+      .sig-grid { grid-template-columns: 1fr 1fr; }
+      .sig:nth-child(3) { grid-column: span 2; max-width: 60%; }
+      .sig:nth-child(2) { margin-top: 50px; }
+      .story__grid { grid-template-columns: 1fr; gap: 54px; }
+      .story__media { max-width: 520px; }
+      .story__copy { order: -1; }
+      .press__head { grid-template-columns: 1fr; gap: 22px; }
+      .press__stats { grid-template-columns: 1fr 1fr; }
+      .press__quotes { grid-template-columns: 1fr; gap: 34px; }
+      .visit__grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+      .footer__col:last-child { grid-column: span 3; display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
+      .footer__col:last-child h3 { width: 100%; margin-bottom: 2px; }
+      .demo-chip { display: none; }
+      .mobile-cta { display: flex; }
+      .site-footer { padding-bottom: 100px; }
+      .quote-break { min-height: 64svh; }
+    }
+
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      .container, .hero__grid { width: calc(100% - 40px); }
+      .hero { min-height: 100svh; height: auto; }
+      .hero__inner { padding-top: calc(var(--nav-h) + 34px); padding-bottom: 44px; }
+      .hero__title { font-size: clamp(3.2rem, 16.5vw, 6.4rem); }
+      .hero__indent { padding-left: 18px; }
+      .hero__bottom { flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 30px; }
+      .hero__lede { font-size: 0.98rem; max-width: 100%; }
+      .hero__actions { width: 100%; }
+      .hero__actions .btn { flex: 1 1 auto; min-height: 50px; padding: 0 18px; font-size: 9px; }
+      .hero__facts { gap: 18px 24px; margin-top: 34px; padding-top: 20px; }
+      .fact__v { font-size: 0.95rem; }
+      .s-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .display { font-size: clamp(2.5rem, 11vw, 4rem); }
+      .room__caption { position: static; max-width: none; margin-top: 0; }
+      .room__media { aspect-ratio: 4 / 3; }
+      .room__stats { grid-template-columns: 1fr 1fr; }
+      .sig-grid { grid-template-columns: 1fr; }
+      .sig:nth-child(2), .sig:nth-child(3) { margin-top: 0; grid-column: auto; max-width: none; }
+      .sig__media { aspect-ratio: 4 / 3; }
+      .tasting-banner { grid-template-columns: 1fr; }
+      .tasting-banner__side { text-align: left; }
+      .quote-break blockquote { font-size: clamp(2rem, 9vw, 3.2rem); }
+      .menu__feature-media { aspect-ratio: 4 / 3; }
+      .menu__panel-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .menu__panel-head span { display: none; }
+      .menu__panel { min-height: 0; }
+      .menu-item__row { flex-wrap: wrap; gap: 2px 12px; }
+      .menu-item__dots { display: none; }
+      .menu-item__price { margin-left: auto; }
+      .menu-item p { max-width: none; }
+      .story__frame { inset: 16px -16px -16px 16px; }
+      .story__stamp { width: 96px; height: 96px; left: -12px; bottom: 20px; font-size: 7px; }
+      .story__stamp b { font-size: 17px; }
+      .principles li { grid-template-columns: 32px 1fr; gap: 10px; }
+      .press__stats { grid-template-columns: 1fr 1fr; }
+      .press__logos { font-size: 0.95rem; }
+      .visit__details { grid-template-columns: 1fr 1fr; gap: 22px; }
+      .form-row { grid-template-columns: 1fr; gap: 18px; }
+      .book { padding: 26px 22px; }
+      .book::before { inset: 8px; }
+      .map { aspect-ratio: 4 / 3; }
+      .footer__grid { grid-template-columns: 1fr 1fr; }
+      .footer__col:first-child { grid-column: span 2; }
+      .footer__col:last-child { grid-column: span 2; }
+      .footer__giant span { font-size: 26vw; }
+      .footer__bottom { justify-content: flex-start; }
+    }
+
+    @media (max-width: 560px) {
+      .visit__details { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .hero__title { font-size: 15.5vw; }
+      .hero__actions .btn { flex: 1 1 100%; }
+      .menu-tab__name { font-size: 0.92rem; }
+    }
+
+    /* ============================================================
+       MOBILE ART DIRECTION — designed for the phone first
+       ============================================================ */
+    @media (max-width: 980px) {
+      :root { --nav-h: 72px; }
+
+      .site-header {
+        background: linear-gradient(180deg, rgba(8, 6, 4, 0.82) 0%, rgba(8, 6, 4, 0.32) 62%, rgba(8, 6, 4, 0) 100%);
+      }
+      .site-header.is-scrolled {
+        background: rgba(11, 9, 7, 0.96);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .header__inner { gap: 12px; }
+      .brand { gap: 10px; }
+      .brand__mark { width: 34px; height: 34px; }
+      .brand__mark svg { width: 14px; height: 14px; }
+      .brand__word { font-size: 1.5rem; }
+      .header__actions { gap: 9px; }
+      .header__actions .btn {
+        display: inline-flex; min-height: 44px; padding: 0 16px;
+        font-size: 9px; letter-spacing: 0.12em;
+        background: var(--bone); border-color: var(--bone); color: var(--ink);
+      }
+      .header__actions .btn .ar { font-size: 10px; }
+      .header__cta-full { display: none; }
+      .header__cta-short { display: inline; }
+      .menu-toggle { width: 44px; height: 44px; border-color: rgba(244, 237, 222, 0.24); }
+      .nav-open .header__book { opacity: 0; visibility: hidden; pointer-events: none; }
+      .cursor { display: none !important; }
+      body { cursor: auto !important; }
+      .hero { height: auto; min-height: 100vh; min-height: 100svh; }
+
+      .nav { counter-reset: nav; padding: calc(var(--nav-h) + 26px) 22px 32px; gap: 0; }
+      .nav > a {
+        display: flex; align-items: baseline; gap: 14px; padding: 15px 0;
+        font-size: clamp(2rem, 9vw, 3.2rem);
+      }
+      .nav > a::before {
+        content: "0" counter(nav); counter-increment: nav;
+        font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em;
+        color: var(--ember-2); flex: 0 0 auto;
+      }
+      .nav > a::after {
+        display: block; position: static; content: "↗"; margin-left: auto;
+        width: auto; height: auto; background: none; transform: none;
+        font-family: var(--mono); font-size: 11px; letter-spacing: 0;
+        color: rgba(244, 237, 222, 0.34);
+      }
+      .nav__foot { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line-d); }
+      .nav__foot p { font-size: 9.5px; letter-spacing: 0.1em; }
+      .nav__foot .btn { width: 100%; min-height: 50px; }
+
+      .mobile-cta {
+        left: 12px; right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        padding: 7px 7px 7px 18px;
+        border-color: rgba(244, 237, 222, 0.18);
+        background: rgba(9, 7, 5, 0.96);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        box-shadow: 0 18px 48px -14px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(244, 237, 222, 0.08);
+      }
+      .mobile-cta span { font-size: 9.5px; letter-spacing: 0.1em; }
+      .mobile-cta small { font-size: 7.5px; letter-spacing: 0.08em; }
+      .mobile-cta .btn { min-height: 44px; padding: 0 19px; font-size: 9.5px; }
+    }
+
+    @media (max-width: 760px) {
+      html { scroll-behavior: auto; }
+      .grain { display: none; }
+      body { font-size: 15.5px; line-height: 1.62; }
+      .container, .hero__grid { width: calc(100% - 36px); }
+
+      /* Hero — a magazine cover, not a stacked desktop */
+      .hero { min-height: 100svh; height: auto; }
+      .hero__inner { padding-top: calc(var(--nav-h) + 16px); padding-bottom: 18px; }
+      .hero__media { inset: 0; }
+      .hero__media img { object-position: 54% 42%; }
+      .hero__scrim {
+        background:
+          linear-gradient(180deg, rgba(6, 4, 3, 0.78) 0%, rgba(6, 4, 3, 0.12) 26%, rgba(6, 4, 3, 0.1) 46%, rgba(6, 4, 3, 0.64) 70%, rgba(6, 4, 3, 0.97) 100%),
+          linear-gradient(90deg, rgba(6, 4, 3, 0.42) 0%, rgba(6, 4, 3, 0.18) 58%, transparent 100%),
+          radial-gradient(95% 70% at 60% 58%, rgba(201, 85, 43, 0.16), transparent 68%);
+      }
+      .hero__title { text-shadow: 0 3px 34px rgba(0, 0, 0, 0.42); }
+      .hero__top { padding-bottom: 18px; }
+      .eyebrow { font-size: 9.5px; letter-spacing: 0.11em; gap: 9px; }
+      .hero__title { font-size: clamp(3.1rem, 16.6vw, 5.4rem); line-height: 0.79; }
+      .hero__indent { padding-left: 14px; }
+      .outline { -webkit-text-stroke-width: 1.1px; }
+      .hero__bottom { margin-top: 21px; gap: 17px; }
+      .hero__lede { max-width: 35ch; font-size: 0.95rem; line-height: 1.62; }
+      .hero__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+      .hero__actions .btn { min-height: 48px; padding: 0 10px; gap: 7px; font-size: 9px; letter-spacing: 0.09em; }
+      .hero__facts {
+        grid-template-columns: 1.1fr 1.1fr 0.9fr; gap: 0;
+        margin-top: 21px; padding: 13px 0 0;
+        border-top-color: rgba(244, 237, 222, 0.2);
+      }
+      .hero__facts > div { padding-right: 10px; }
+      .hero__facts > div + div { border-left: 1px solid rgba(244, 237, 222, 0.14); padding-left: 10px; padding-right: 10px; }
+      .hero__facts > div:last-child { padding-right: 0; }
+      .fact__k { font-size: 7.5px; letter-spacing: 0.11em; }
+      .fact__v { margin-top: 5px; font-size: 0.79rem; line-height: 1.35; }
+
+      .ticker { padding: 12px 0; }
+      .ticker__group { gap: 22px; padding-right: 22px; }
+      .ticker__group span { font-size: 1.05rem; }
+
+      /* Section rhythm */
+      .section { padding: clamp(64px, 13vw, 86px) 0; }
+      .s-head { gap: 13px; padding-bottom: 28px; }
+      .s-head:not(:has(h2)) { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+      .display { font-size: clamp(2.3rem, 11.2vw, 4rem); line-height: 0.96; }
+      .lede { font-size: 0.96rem; line-height: 1.68; }
+      .label, .mono { font-size: 9.5px; letter-spacing: 0.13em; }
+      .text-link { min-height: 44px; align-items: center; }
+
+      /* Room — break the frame, lighten the caption */
+      .room__grid { gap: 26px; }
+      .room__copy .lede { margin-top: 19px; }
+      .room__copy p + p { margin-top: 13px; }
+      .room__copy .text-link { margin-top: 22px; }
+      .room__facts { margin-top: 0; max-width: none; }
+      .room__fact { padding: 14px 0; }
+      .room__fact strong { max-width: 64%; font-size: 1.02rem; }
+      .room__figure { margin: 38px -18px 0; }
+      .room__media { aspect-ratio: 5 / 4; }
+      .room__caption {
+        position: static; max-width: none; margin: 0; padding: 17px 18px 0;
+        background: none; color: var(--ink);
+      }
+      .room__caption span { font-size: 9px; color: var(--ember); }
+      .room__caption p { margin-top: 6px; max-width: 31ch; font-size: 1.16rem; line-height: 1.36; }
+      .room__stats { margin-top: 18px; }
+      .stat { padding: 20px 16px; }
+      .stat__num { font-size: clamp(2.2rem, 10vw, 3.1rem); }
+      .stat__lbl { margin-top: 9px; font-size: 9px; line-height: 1.5; }
+
+      /* Signatures — swipeable, thumb-first */
+      .sig-grid {
+        display: flex; gap: 12px; align-items: stretch;
+        margin-inline: -18px; padding: 0 18px 10px;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; scroll-padding-left: 18px;
+        overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .sig-grid::-webkit-scrollbar { display: none; }
+      .sig {
+        flex: 0 0 84%; max-width: none;
+        margin-top: 0 !important; grid-column: auto;
+        scroll-snap-align: start; scroll-snap-stop: always;
+      }
+      .sig__media { aspect-ratio: 4 / 5; }
+      .sig__top { padding: 13px 0 10px; }
+      .sig h3 { margin-top: 12px; font-size: 1.55rem; }
+      .sig p { font-size: 0.9rem; line-height: 1.55; }
+      .sig__cta { margin-top: 13px; min-height: 36px; }
+      .sig-nav {
+        display: flex; align-items: center; gap: 12px;
+        margin-top: 14px; padding: 0 2px;
+      }
+      .sig-nav__hint {
+        font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.13em;
+        text-transform: uppercase; color: var(--muted-d);
+      }
+      .sig-nav__bar { display: flex; gap: 6px; margin-left: auto; }
+      .sig-nav__bar i {
+        display: block; width: 22px; height: 2px;
+        background: rgba(244, 237, 222, 0.18);
+        transition: background 0.3s var(--ease);
+      }
+      .sig-nav__bar i.is-active { background: var(--ember-2); }
+
+      .tasting-banner { margin-top: 42px; padding: 24px 20px; grid-template-columns: 1fr; gap: 20px; }
+      .tasting-banner h3 { font-size: 2rem; }
+      .tasting-banner__side { text-align: left; }
+      .tasting-banner__price { font-size: 2.5rem; }
+      .tasting-banner__side .btn { width: 100%; min-height: 50px; margin-top: 16px; }
+
+      /* Quote break — more cinema, more contrast */
+      .quote-break { min-height: 82svh; }
+      .quote-break__inner { padding: 78px 0 58px; }
+      .quote-break__scrim {
+        background:
+          linear-gradient(0deg, rgba(6, 4, 3, 0.97) 0%, rgba(6, 4, 3, 0.58) 54%, rgba(6, 4, 3, 0.42) 100%),
+          linear-gradient(90deg, rgba(6, 4, 3, 0.45), transparent 80%);
+      }
+      .quote-break blockquote { margin-top: 16px; font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.02; }
+      .quote-break__meta { margin-top: 24px; gap: 8px 16px; font-size: 8.5px; }
+
+      /* Menu — sticky categories, compact feature, fast scanning */
+      .menu { overflow: visible; }
+      .menu__ghost { top: -8px; font-size: 26vw; }
+      .menu__intro { gap: 16px; }
+      .menu__grid { gap: 24px; margin-top: 30px; }
+      .menu__rail-head { display: none; }
+      .menu__rail {
+        position: sticky; top: var(--nav-h); z-index: 40;
+        align-self: start;
+      }
+      .menu-tabs-wrap {
+        position: static;
+        margin: 0 -18px; padding: 10px 18px 11px;
+        background: rgba(18, 16, 12, 0.98);
+        border-bottom: 1px solid var(--line-d);
+      }
+      .menu-tabs {
+        gap: 7px; padding-bottom: 1px;
+        scroll-snap-type: x proximity; scroll-padding-left: 18px;
+        overscroll-behavior-x: contain;
+      }
+      .menu-tab {
+        display: inline-flex; align-items: center; gap: 7px;
+        min-height: 44px; padding: 0 14px;
+        scroll-snap-align: start;
+      }
+      .menu-tab:hover, .menu-tab[aria-selected="true"] { padding-left: 14px; }
+      .menu-tab__idx { display: none; }
+      .menu-tab__name { font-size: 0.92rem; }
+      .menu-tab__count { font-size: 8px; }
+      .menu__main { gap: 18px; }
+      .menu__feature-media { aspect-ratio: 2 / 1; }
+      .menu__feature-label { left: 15px; right: 15px; bottom: 12px; }
+      .menu__feature-label span { font-size: 8.5px; }
+      .menu__feature-label i { width: 30px; height: 30px; font-size: 11px; }
+      .menu__feature-meta { display: none; }
+      .menu__panel { min-height: 0; }
+      .menu__panel-head { padding-bottom: 13px; }
+      .menu__panel-head h3 { font-size: 2.1rem; }
+      .menu__panel-intro { margin-top: 13px; font-size: 0.92rem; }
+      .menu__items { margin-top: 5px; }
+      .menu-item { padding: 15px 0; }
+      .menu-item__name { font-size: 1.28rem; }
+      .menu-item p { margin-top: 4px; font-size: 0.88rem; }
+      .menu-item__price { font-size: 11px; }
+      .menu__note { margin-top: 18px; padding: 14px 15px; font-size: 8.5px; }
+
+      /* Story — image breaks the gutters */
+      .story__grid { gap: 38px; }
+      .story__copy .display { font-size: clamp(2.3rem, 10.5vw, 3.4rem); }
+      .story__copy > p { margin-top: 21px; font-size: 0.95rem; }
+      .story__sign { margin-top: 22px; padding-top: 17px; }
+      .principles { margin-top: 24px; }
+      .principles li { padding: 14px 0; }
+      .story__media { max-width: none; margin-inline: -18px; }
+      .story__frame { inset: 14px 2px -14px 14px; }
+      .story__stamp { left: 8px; bottom: 18px; width: 94px; height: 94px; }
+
+      /* Press */
+      .press__head { gap: 16px; }
+      .press__stats { margin-top: 34px; }
+      .press__stat { padding: 18px 15px; }
+      .press__quotes { margin-top: 42px; gap: 26px; }
+      .press__quote blockquote { font-size: 1.4rem; }
+      .press__logos {
+        justify-content: flex-start; gap: 12px 24px;
+        margin-top: 38px; padding-top: 19px; font-size: 0.9rem;
+      }
+
+      /* Visit + booking — act first, explain later */
+      .visit__details { gap: 19px 18px; margin-top: 26px; }
+      .visit__detail p, .visit__detail a { font-size: 1rem; line-height: 1.4; }
+      .visit__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 22px; }
+      .visit-action {
+        display: flex; align-items: center; gap: 10px; min-height: 64px;
+        padding: 10px 12px; border: 1px solid var(--line-l);
+        background: rgba(11, 9, 7, 0.035);
+        transition: background 0.25s, border-color 0.25s;
+      }
+      .visit-action__icon {
+        width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto;
+        display: grid; place-items: center;
+        border: 1px solid var(--line-l); color: var(--ember);
+      }
+      .visit-action__icon svg { width: 15px; height: 15px; }
+      .visit-action b { display: block; font-family: var(--serif); font-size: 0.98rem; font-weight: 500; letter-spacing: -0.01em; }
+      .visit-action small {
+        display: block; margin-top: 2px; font-family: var(--mono);
+        font-size: 6.8px; letter-spacing: 0.04em; text-transform: uppercase;
+        color: var(--muted-l); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .visit-action__ar { margin-left: auto; color: var(--muted-l); font-size: 12px; }
+      .visit-action:active { background: rgba(201, 85, 43, 0.08); border-color: rgba(201, 85, 43, 0.35); }
+
+      .map { margin-top: 22px; aspect-ratio: 16 / 9; }
+      .map__link {
+        display: inline-flex; align-items: center; gap: 6px;
+        position: absolute; top: 12px; right: 12px; z-index: 3;
+        min-height: 34px; padding: 0 12px;
+        border: 1px solid rgba(244, 237, 222, 0.22); border-radius: 999px;
+        background: rgba(11, 9, 7, 0.7);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--bone);
+      }
+      .map__link:active { border-color: var(--ember-2); color: var(--ember-2); }
+      .map__meta { left: 12px; bottom: 10px; font-size: 8px; }
+      .map__pin { width: 50px; height: 50px; }
+
+      .book { padding: 22px 18px 20px; }
+      .book::before { inset: 7px; }
+      .book__head { padding-bottom: 16px; }
+      .book__head h3 { font-size: 1.9rem; }
+      .book__head span { font-size: 8px; }
+      .book__body { gap: 14px; margin-top: 18px; }
+      .form-row { gap: 14px; }
+      .form-row:nth-of-type(2), .form-row:nth-of-type(3) { grid-template-columns: 1fr 1fr; }
+      .field { gap: 4px; }
+      .field label { font-size: 8.5px; }
+      .field input, .field select, .field textarea { min-height: 48px; font-size: 16px; }
+      .field textarea { min-height: 70px; }
+      .book__foot .btn { min-height: 54px; font-size: 10px; }
+      .form-note { margin-top: 11px; font-size: 8px; line-height: 1.7; }
+      .faq { margin-top: 42px; }
+      .faq summary { padding: 18px 0; font-size: 1.14rem; }
+      .faq p { padding-bottom: 18px; font-size: 0.92rem; }
+
+      /* Footer */
+      .site-footer { padding-top: 52px; padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+      .footer__grid { gap: 26px 18px; padding: 32px 0; }
+      .footer__col a, .footer__col span { padding: 7px 0; font-size: 0.92rem; }
+      .footer__giant { padding-bottom: 20px; }
+      .footer__giant span { font-size: 23.5vw; }
+      .newsletter input { font-size: 16px; }
+      .newsletter button { min-height: 44px; }
+      .footer__bottom { gap: 8px; font-size: 8px; line-height: 1.7; }
+    }
+
+    @media (max-width: 420px) {
+      .brand__word { font-size: 1.35rem; }
+      .header__actions .btn { padding: 0 13px; font-size: 8.5px; }
+      .menu-toggle { width: 44px; height: 44px; }
+      .hero__title { font-size: 15.8vw; }
+      .hero__actions .btn { min-height: 46px; font-size: 8.5px; }
+      .sig { flex-basis: 87%; }
+      .room__caption p { font-size: 1.08rem; }
+      .visit__actions { grid-template-columns: 1fr; }
+      .visit-action { min-height: 60px; }
+      .footer__giant span { font-size: 22.5vw; }
+    }
+
+    @media (max-width: 360px) {
+      .container, .hero__grid { width: calc(100% - 28px); }
+      .hero__facts { grid-template-columns: 1.15fr 1.15fr 0.9fr; }
+      .fact__v { font-size: 0.74rem; }
+      .form-row:nth-of-type(2), .form-row:nth-of-type(3) { grid-template-columns: 1fr; }
+      .sig { flex-basis: 90%; }
+      .header__actions .btn { padding: 0 11px; }
+    }
+
+    @media (hover: none) {
+      .btn:active { transform: scale(0.985); }
+      .menu-tab:active { background: rgba(201, 85, 43, 0.18); }
+      .sig__link:active .sig__media img { transform: scale(1.03); }
+      .footer__col a:active { color: var(--ember-2); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+      .hero__media img { transform: none !important; }
+      .js [data-reveal], .js [data-reveal="mask"] .mask > span { opacity: 1 !important; transform: none !important; }
+      .hero__title .mask > span { transform: none !important; }
+      .cursor, .grain { display: none !important; }
+      body { cursor: auto !important; }
+    }
+  </style>
+  <noscript><style>.loader { display: none !important; } body { overflow: auto !important; } .js [data-reveal] { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body class="is-loading">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="cursor cursor--dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor cursor--ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__brand">Marrow<sup>®</sup></span>
+      <div class="loader__bar"><span></span></div>
+      <span class="loader__meta">Wood fire / Portland, Oregon</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Marrow, back to top">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.1 0-2.5-1.6-4.5-3.2-6.2C13.9 7.2 12.6 5.1 12.6 3c-1.7 1.6-2.6 3.4-2.6 5 0 1.5.7 2.8 1.6 3.7-.2-1.2.2-2.4 1-3.3.1 2 1.4 3.3 2.5 4.8.8 1.1 1.2 2 1.2 3.2 0 1.9-1.3 3.3-3.3 3.3-1.7 0-2.9-1-3.1-2.6-1 .8-1.6 2-1.6 3.2C8.3 19.6 9.8 21 12 21Z"/></svg>
+        </span>
+        <span class="brand__word">Marrow<sup>®</sup></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Marrow navigation">
+        <a href="#room">The Room</a>
+        <a href="#signatures">From the Fire</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Story</a>
+        <a href="#visit">Visit</a>
+        <div class="nav__foot">
+          <p>214 SE Ash Street<br>Portland, Oregon 97214</p>
+          <p style="margin-top:12px">Dinner / Wed–Sun, 5pm–late<br>hello@marrowpdx.com</p>
+          <a class="btn btn--solid" href="#book-form">Reserve a table <span class="ar" aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--sm btn--solid header__book" href="#book-form" aria-label="Reserve a table" data-magnetic>
+          <span class="header__cta-full" aria-hidden="true">Reserve a table</span>
+          <span class="header__cta-short" aria-hidden="true">Book</span>
+          <span class="ar" aria-hidden="true">↗</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <img src="../assets/img/demos/marrow-fire.webp" alt="A glowing pan of fire in the Marrow kitchen, sparks rising into the dark" width="1500" height="2000" fetchpriority="high">
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+      <canvas class="hero__embers" id="embers" aria-hidden="true"></canvas>
+      <div class="hero__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span class="hero__side" aria-hidden="true">Wood fire kitchen — 28 seats — Portland, OR</span>
+
+      <div class="hero__badge" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 160 160">
+          <defs><path id="badgePath" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs>
+          <text><textPath href="#badgePath" startOffset="0%">WOOD FIRED · SEASONAL · NO RUSH · </textPath></text>
+        </svg>
+        <svg class="flame" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 29c5.2 0 8.6-3.5 8.6-8.1 0-3.4-2.1-6-4.3-8.3C14.5 10.6 12.8 7.8 12.8 4c-2.3 2.1-3.5 4.5-3.5 6.6 0 2 .9 3.7 2.2 5-.3-1.6.2-3.2 1.3-4.4.2 2.7 1.9 4.4 3.4 6.4 1 1.5 1.6 2.6 1.6 4.2 0 2.5-1.7 4.4-4.4 4.4-2.2 0-3.8-1.4-4.1-3.4-1.3 1-2.1 2.6-2.1 4.2C7.2 27.1 9.2 29 12 29Z"/></svg>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__top">
+          <span class="eyebrow"><i class="dot" aria-hidden="true"></i> Est. 2019 — Portland, Oregon</span>
+          <span class="eyebrow hero__top-right">Wood fire / Natural wine / No rush</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          <span class="mask" style="--i:0"><span>Cooked</span></span>
+          <span class="mask hero__indent" style="--i:1"><span class="outline">over</span></span>
+          <span class="mask" style="--i:2"><span class="hero__fire">fire<span class="fin">.</span></span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__lede">
+            A small dining room, an open flame and a menu that follows the season.
+            <strong>Natural wine, good bread, no rush.</strong>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#book-form" data-magnetic>Book a table <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#menu" data-magnetic>Explore the menu <span class="ar" aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+
+        <div class="hero__facts">
+          <div><span class="fact__k">Dinner</span><span class="fact__v">Wed–Sun / 5pm–late</span></div>
+          <div><span class="fact__k">Address</span><span class="fact__v">214 SE Ash Street</span></div>
+          <div><span class="fact__k">Walk-ins</span><span class="fact__v">At the bar, always</span></div>
+          <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ TICKER ============================ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span>Wood fire</span><i>✳</i><span>Seasonal</span><i>✳</i><span>Natural wine</span><i>✳</i><span>28 seats</span><i>✳</i><span>Portland, OR</span><i>✳</i><span>Est. 2019</span><i>✳</i>
+        </div>
+        <div class="ticker__group">
+          <span>Wood fire</span><i>✳</i><span>Seasonal</span><i>✳</i><span>Natural wine</span><i>✳</i><span>28 seats</span><i>✳</i><span>Portland, OR</span><i>✳</i><span>Est. 2019</span><i>✳</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================ THE ROOM ============================ -->
+    <section class="section room s-light" id="room" aria-labelledby="room-title">
+      <div class="container">
+        <div class="s-head">
+          <span class="label">[ 01 — The room ]</span>
+          <span class="label" style="color:var(--muted-l)">28 seats / One fire</span>
+        </div>
+
+        <div class="room__grid">
+          <div class="room__copy">
+            <h2 class="display" id="room-title" data-reveal="mask">
+              <span class="mask"><span>One small room.</span></span>
+              <span class="mask"><span><em>One big fire.</em></span></span>
+            </h2>
+            <p class="lede" data-reveal style="--d:.1s">
+              We cook with live fire because it asks for attention. Every plate is built around
+              what the farms, fishers and growers brought us that week.
+            </p>
+            <p class="lede" data-reveal style="--d:.18s">
+              Twenty-eight seats, an open kitchen and a room built for long evenings.
+              Nothing precious. Nothing rushed.
+            </p>
+            <a class="text-link" href="#story" data-reveal style="--d:.24s">Read our approach <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="room__facts" data-reveal style="--d:.15s">
+            <div class="room__fact"><span>Seats</span><strong>28 inside / 8 at the bar</strong></div>
+            <div class="room__fact"><span>Kitchen</span><strong>Open flame, no gas</strong></div>
+            <div class="room__fact"><span>Wine</span><strong>Low-intervention / 90 labels</strong></div>
+            <div class="room__fact"><span>Sourcing</span><strong>Within 100 miles</strong></div>
+          </div>
+        </div>
+
+        <figure class="room__figure" data-reveal="fade">
+          <div class="room__media">
+            <img src="../assets/img/demos/marrow-hero.webp" alt="The warm, low-lit dining room at Marrow with oxblood leather banquettes, timber tables and an open kitchen" width="1600" height="1067" loading="lazy" data-parallax="0.08">
+          </div>
+          <figcaption class="room__caption">
+            <span>The room / 001</span>
+            <p>Dark oak, oxblood leather and a fire you can hear from every table.</p>
+          </figcaption>
+        </figure>
+
+        <div class="room__stats" data-reveal style="--d:.1s">
+          <div class="stat"><span class="stat__num"><span data-count="28">0</span></span><span class="stat__lbl">Seats in the room</span></div>
+          <div class="stat"><span class="stat__num"><span data-count="100">0</span><small>MI</small></span><span class="stat__lbl">Sourcing radius</span></div>
+          <div class="stat"><span class="stat__num"><span data-count="90">0</span></span><span class="stat__lbl">Natural wine labels</span></div>
+          <div class="stat"><span class="stat__num"><span data-count="1">0</span></span><span class="stat__lbl">Fire. That's it.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ SIGNATURES ============================ -->
+    <section class="section signatures" id="signatures" aria-labelledby="signatures-title">
+      <span class="sig-ghost" aria-hidden="true">FIRE</span>
+      <div class="container">
+        <div class="s-head">
+          <div>
+            <span class="label">[ 02 — From the fire ]</span>
+            <h2 class="display" id="signatures-title" data-reveal="mask" style="margin-top:18px">
+              <span class="mask"><span>Three plates</span></span>
+              <span class="mask"><span><em>worth the trip.</em></span></span>
+            </h2>
+          </div>
+          <p class="lede" data-reveal style="max-width:460px;--d:.1s">
+            The menu moves with the season. These are the plates we are cooking this week —
+            expect a few changes by the time you sit down.
+          </p>
+        </div>
+
+        <div class="sig-grid">
+          <article class="sig" data-reveal>
+            <a class="sig__link" href="#menu" data-cursor="View">
+              <div class="sig__media">
+                <img src="../assets/img/demos/marrow-lamb.webp" alt="A wood-fired tomahawk steak plated on a white plate against a dark background" width="1500" height="1000" loading="lazy" data-parallax="0.035">
+              </div>
+              <div class="sig__top"><span>01 / Land</span><span class="price">$76</span></div>
+              <h3>Dry-aged ribeye</h3>
+              <p>Forty-five days in the cold room. Bone marrow butter, charred watercress, smoked salt.</p>
+              <span class="sig__cta">See it on the menu <span aria-hidden="true">↗</span></span>
+            </a>
+          </article>
+
+          <article class="sig" data-reveal style="--d:.1s">
+            <a class="sig__link" href="#menu" data-cursor="View">
+              <div class="sig__media">
+                <img src="../assets/img/demos/marrow-lobster.webp" alt="Grilled lobster in a dark ceramic bowl with smoked chilli butter" width="1500" height="2048" loading="lazy" data-parallax="0.06">
+              </div>
+              <div class="sig__top"><span>02 / Sea</span><span class="price">$54</span></div>
+              <h3>Grilled lobster</h3>
+              <p>Split over the coals, brushed with smoked chilli butter. Grilled lemon, sea herbs.</p>
+              <span class="sig__cta">See it on the menu <span aria-hidden="true">↗</span></span>
+            </a>
+          </article>
+
+          <article class="sig" data-reveal style="--d:.2s">
+            <a class="sig__link" href="#menu" data-cursor="View">
+              <div class="sig__media">
+                <img src="../assets/img/demos/marrow-dessert.webp" alt="Burnt honey cake with cream on a dark plate in low light" width="1500" height="2250" loading="lazy" data-parallax="0.04">
+              </div>
+              <div class="sig__top"><span>03 / Sweet</span><span class="price">$14</span></div>
+              <h3>Burnt honey cake</h3>
+              <p>Buckwheat, burnt honey, crème fraîche and a poached pear. The last thing you need.</p>
+              <span class="sig__cta">See it on the menu <span aria-hidden="true">↗</span></span>
+            </a>
+          </article>
+        </div>
+
+        <div class="sig-nav" aria-hidden="true">
+          <span class="sig-nav__hint">Swipe to explore</span>
+          <span class="sig-nav__bar"><i class="is-active"></i><i></i><i></i></span>
+        </div>
+
+        <div class="tasting-banner" data-reveal>
+          <div>
+            <span class="label">[ The Fire Menu ]</span>
+            <h3>Seven courses. <em>One fire.</em></h3>
+            <p>A guided trip through the fire, the farms and the cellar. Available Wednesday to Sunday.</p>
+          </div>
+          <div class="tasting-banner__side">
+            <div class="tasting-banner__price">$145<small>Per guest / wine pairing +$85</small></div>
+            <a class="btn btn--ember" href="#book-form" data-occasion="Chef's tasting" data-magnetic>Reserve the tasting <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ QUOTE BREAK ============================ -->
+    <section class="quote-break" aria-labelledby="quote-title">
+      <div class="quote-break__media">
+        <img src="../assets/img/demos/marrow-fire-detail.webp" alt="A pan of flames being tossed in the Marrow kitchen" width="1500" height="1875" loading="lazy" data-parallax="0.12">
+      </div>
+      <div class="quote-break__scrim" aria-hidden="true"></div>
+      <div class="container quote-break__inner">
+        <span class="label">[ 03 — Philosophy ]</span>
+        <blockquote id="quote-title" data-reveal="mask">
+          <span class="mask"><span>“The best things happen</span></span>
+          <span class="mask"><span>when an ingredient meets</span></span>
+          <span class="mask"><span><em>live fire.</em>”</span></span>
+        </blockquote>
+        <div class="quote-break__meta">
+          <span>Maren Voss / Chef &amp; Owner</span>
+          <span>Portland, Oregon</span>
+          <span>Est. 2019</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ MENU ============================ -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <span class="menu__ghost" aria-hidden="true">MENU</span>
+      <div class="container">
+        <div class="s-head" style="position:relative;z-index:2">
+          <div>
+            <span class="label">[ 04 — The menu ]</span>
+            <h2 class="display" id="menu-title" data-reveal="mask" style="margin-top:18px">
+              <span class="mask"><span>The menu follows</span></span>
+              <span class="mask"><span><em>the fire.</em></span></span>
+            </h2>
+          </div>
+          <p class="lede" data-reveal style="max-width:470px;--d:.1s">
+            Twelve ways into the kitchen. Everything is cooked over coals or in the wood oven —
+            the rest is what the season gave us.
+          </p>
+        </div>
+
+        <div class="menu__grid">
+          <aside class="menu__rail" aria-label="Menu categories">
+            <div class="menu__rail-head"><span>Categories</span><b>12</b></div>
+            <div class="menu-tabs-wrap">
+              <div class="menu-tabs" role="tablist" aria-label="Menu categories" aria-orientation="vertical">
+                <button class="menu-tab" type="button" role="tab" id="tab-raw" aria-selected="true" aria-controls="panel-raw" data-img="../assets/img/demos/marrow-oyster.webp" data-label="Oysters / Daily selection" data-alt="Fresh oysters on ice with lemon">
+                  <span class="menu-tab__idx">01</span><span class="menu-tab__name">Raw Bar</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-fire" aria-selected="false" aria-controls="panel-fire" tabindex="-1" data-img="../assets/img/demos/marrow-fire-detail.webp" data-label="Over live coals" data-alt="A pan of fire in the kitchen">
+                  <span class="menu-tab__idx">02</span><span class="menu-tab__name">Wood Fire</span><span class="menu-tab__count">05</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-land" aria-selected="false" aria-controls="panel-land" tabindex="-1" data-img="../assets/img/demos/marrow-lamb.webp" data-label="Dry-aged / wood-fired" data-alt="Wood-fired tomahawk steak">
+                  <span class="menu-tab__idx">03</span><span class="menu-tab__name">Land</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-sea" aria-selected="false" aria-controls="panel-sea" tabindex="-1" data-img="../assets/img/demos/marrow-lobster.webp" data-label="Grilled / whole" data-alt="Grilled lobster in a dark bowl">
+                  <span class="menu-tab__idx">04</span><span class="menu-tab__name">Sea</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-garden" aria-selected="false" aria-controls="panel-garden" tabindex="-1" data-img="../assets/img/demos/marrow-veg.webp" data-label="From the farms" data-alt="Roasted vegetables in a dark skillet">
+                  <span class="menu-tab__idx">05</span><span class="menu-tab__name">Garden</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-pasta" aria-selected="false" aria-controls="panel-pasta" tabindex="-1" data-img="../assets/img/demos/marrow-pasta.webp" data-label="Rolled by hand" data-alt="Fresh hand-cut pasta">
+                  <span class="menu-tab__idx">06</span><span class="menu-tab__name">Pasta &amp; Grains</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-bread" aria-selected="false" aria-controls="panel-bread" tabindex="-1" data-img="../assets/img/demos/marrow-bread.webp" data-label="Baked daily" data-alt="A dark sourdough loaf">
+                  <span class="menu-tab__idx">07</span><span class="menu-tab__name">Bread &amp; Butter</span><span class="menu-tab__count">03</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-cheese" aria-selected="false" aria-controls="panel-cheese" tabindex="-1" data-img="../assets/img/demos/marrow-cheese.webp" data-label="Aged / regional" data-alt="A board of aged cheeses">
+                  <span class="menu-tab__idx">08</span><span class="menu-tab__name">Cheese</span><span class="menu-tab__count">03</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-dessert" aria-selected="false" aria-controls="panel-dessert" tabindex="-1" data-img="../assets/img/demos/marrow-dessert.webp" data-label="Burnt honey / smoke" data-alt="A dark dessert with cream">
+                  <span class="menu-tab__idx">09</span><span class="menu-tab__name">Dessert</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-wine" aria-selected="false" aria-controls="panel-wine" tabindex="-1" data-img="../assets/img/demos/marrow-wine.webp" data-label="Low-intervention" data-alt="A wall of natural wine bottles">
+                  <span class="menu-tab__idx">10</span><span class="menu-tab__name">Wine</span><span class="menu-tab__count">05</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-cocktails" aria-selected="false" aria-controls="panel-cocktails" tabindex="-1" data-img="../assets/img/demos/marrow-cocktail.webp" data-label="Smoke &amp; spirit" data-alt="A smoked cocktail under a glass cloche">
+                  <span class="menu-tab__idx">11</span><span class="menu-tab__name">Cocktails</span><span class="menu-tab__count">04</span>
+                </button>
+                <button class="menu-tab" type="button" role="tab" id="tab-zero" aria-selected="false" aria-controls="panel-zero" tabindex="-1" data-img="../assets/img/demos/marrow-room.webp" data-label="At the bar" data-alt="The warm dining room and bar at Marrow">
+                  <span class="menu-tab__idx">12</span><span class="menu-tab__name">Zero-Proof</span><span class="menu-tab__count">03</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="menu__tasting">
+              <span class="label">[ Chef's tasting ]</span>
+              <h4>Seven courses.<br>One fire.</h4>
+              <p>A guided trip through the fire, the farms and the cellar.</p>
+              <span class="price">$145 / guest · pairing +$85</span>
+              <a class="text-link" href="#book-form" data-occasion="Chef's tasting">Reserve the tasting <span class="ar" aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+
+          <div class="menu__main">
+            <div class="menu__feature" id="menu-feature">
+              <div class="menu__feature-media">
+                <img id="menu-feature-img" src="../assets/img/demos/marrow-oyster.webp" alt="Fresh oysters on ice with lemon" width="1500" height="1500" loading="lazy">
+              </div>
+              <div class="menu__feature-label"><span id="menu-feature-label">Oysters / Daily selection</span><i aria-hidden="true">↗</i></div>
+              <div class="menu__feature-meta"><span>From the pass</span><span id="menu-feature-count">04 plates</span></div>
+            </div>
+
+            <div class="menu__panel" id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" tabindex="0">
+              <div class="menu__panel-head"><h3>Raw Bar</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Oysters shucked to order, fish landed that morning and a little caviar if the night calls for it.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Oysters on ice</span><span class="menu-item__dots"></span><span class="menu-item__price">21 / 38</span></div><p>Champagne mignonette, horseradish, grilled lemon. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Yellowfin crudo</span><span class="menu-item__dots"></span><span class="menu-item__price">19</span></div><p>Blood orange, chilli, olive oil, sea salt. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Beef tartare</span><span class="menu-item__dots"></span><span class="menu-item__price">24</span></div><p>Dry-aged sirloin, smoked yolk, capers, sourdough. <span class="tag tag--sig">S</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Caviar &amp; blini</span><span class="menu-item__dots"></span><span class="menu-item__price">48</span></div><p>White sturgeon, crème fraîche, chive, buckwheat.</p></article>
+              </div>
+              <p class="menu__note"><strong>From the raw bar:</strong> Oysters change daily with the tide. Ask the floor team what came in this morning.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-fire" role="tabpanel" aria-labelledby="tab-fire" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Wood Fire</h3><span>05 plates</span></div>
+              <p class="menu__panel-intro">The heart of the kitchen. Everything here touches the coals, the oven or the embers.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Ember leeks</span><span class="menu-item__dots"></span><span class="menu-item__price">16</span></div><p>Hazelnut cream, aged sheep's cheese, lemon. <span class="tag">V</span><span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Marrow toast</span><span class="menu-item__dots"></span><span class="menu-item__price">18</span></div><p>Roasted bone marrow, parsley, pickled shallot, sourdough. <span class="tag tag--sig">S</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Hispi cabbage</span><span class="menu-item__dots"></span><span class="menu-item__price">21</span></div><p>Whole cabbage cooked in the coals, brown butter, toasted seeds. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Fire-roasted prawns</span><span class="menu-item__dots"></span><span class="menu-item__price">26</span></div><p>Smoked butter, garlic, burnt lemon. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Coal-baked potato</span><span class="menu-item__dots"></span><span class="menu-item__price">14</span></div><p>Cultured butter, chive, smoked salt. <span class="tag">V</span><span class="tag">GF</span></p></article>
+              </div>
+              <p class="menu__note"><strong>Kitchen note:</strong> We can adapt most plates for vegetarian diets with notice. Tell us about allergies when booking.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-land" role="tabpanel" aria-labelledby="tab-land" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Land</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Whole animals, dry-aging and long, slow heat. Portions are generous — share or don't.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Coal-roasted lamb shoulder</span><span class="menu-item__dots"></span><span class="menu-item__price">68</span></div><p>For two. Smoked yoghurt, charred greens, mint oil. <span class="tag tag--sig">S</span><span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Dry-aged ribeye</span><span class="menu-item__dots"></span><span class="menu-item__price">76</span></div><p>Forty-five days, bone marrow butter, watercress. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Pork collar</span><span class="menu-item__dots"></span><span class="menu-item__price">38</span></div><p>Fennel, apple, mustard, jus.</p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Chicken under a brick</span><span class="menu-item__dots"></span><span class="menu-item__price">34</span></div><p>Wild garlic, roasted garlic, grilled sourdough.</p></article>
+              </div>
+              <p class="menu__note"><strong>Butchery:</strong> We buy whole animals and use every part. Ask about tonight's off-menu cuts at the bar.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-sea" role="tabpanel" aria-labelledby="tab-sea" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Sea</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Line-caught, day-boat and cooked simply. The fire does most of the talking.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Line-caught cod</span><span class="menu-item__dots"></span><span class="menu-item__price">36</span></div><p>Mussel broth, fennel, saffron butter. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Wood-fired scallops</span><span class="menu-item__dots"></span><span class="menu-item__price">32</span></div><p>Brown butter, sea herbs, lemon. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Grilled lobster</span><span class="menu-item__dots"></span><span class="menu-item__price">54</span></div><p>Smoked chilli butter, grilled lemon. <span class="tag tag--sig">S</span><span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Halibut</span><span class="menu-item__dots"></span><span class="menu-item__price">42</span></div><p>Roasted in kelp, beurre blanc, caviar. <span class="tag">GF</span></p></article>
+              </div>
+              <p class="menu__note"><strong>From the coast:</strong> We work with three day-boat fishers between Astoria and Newport. The catch changes the menu, not the other way around.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-garden" role="tabpanel" aria-labelledby="tab-garden" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Garden</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Vegetables are not a side here. They get the same fire, the same butter and the same attention.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Heirloom tomatoes</span><span class="menu-item__dots"></span><span class="menu-item__price">16</span></div><p>Smoked ricotta, basil oil, sourdough crumb. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Grilled greens</span><span class="menu-item__dots"></span><span class="menu-item__price">14</span></div><p>Sunflower seed dressing, cured egg yolk. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Beetroot &amp; smoked yoghurt</span><span class="menu-item__dots"></span><span class="menu-item__price">15</span></div><p>Dill, horseradish, rye. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Wild mushrooms</span><span class="menu-item__dots"></span><span class="menu-item__price">19</span></div><p>Chestnut, thyme, madeira, polenta. <span class="tag">V</span><span class="tag">GF</span></p></article>
+              </div>
+              <p class="menu__note"><strong>Sourcing:</strong> Most of what we cook travels less than a day to get here. The farms change with the season; the care doesn't.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-pasta" role="tabpanel" aria-labelledby="tab-pasta" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Pasta &amp; Grains</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Rolled, cut and shaped every morning. Simple sauces, good butter, a lot of parmesan.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Hand-cut tagliatelle</span><span class="menu-item__dots"></span><span class="menu-item__price">26</span></div><p>Brown butter, sage, aged parmesan. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Smoked ricotta agnolotti</span><span class="menu-item__dots"></span><span class="menu-item__price">28</span></div><p>Tomato, basil, pine nut. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Barley risotto</span><span class="menu-item__dots"></span><span class="menu-item__price">24</span></div><p>Roasted squash, hazelnut, brown butter. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Cavatelli &amp; sausage</span><span class="menu-item__dots"></span><span class="menu-item__price">27</span></div><p>Fennel, chilli, pecorino.</p></article>
+              </div>
+              <p class="menu__note"><strong>Made here:</strong> Pasta is rolled each morning before service. When it's gone, it's gone.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-bread" role="tabpanel" aria-labelledby="tab-bread" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Bread &amp; Butter</h3><span>03 plates</span></div>
+              <p class="menu__panel-intro">Bread is a serious business. Baked in the wood oven, served warm, never rushed.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Sourdough</span><span class="menu-item__dots"></span><span class="menu-item__price">8</span></div><p>Wood oven, cultured butter, sea salt. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Focaccia</span><span class="menu-item__dots"></span><span class="menu-item__price">9</span></div><p>Rosemary, olive oil, flaky salt. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Milk buns</span><span class="menu-item__dots"></span><span class="menu-item__price">7</span></div><p>Burnt honey butter. <span class="tag">V</span></p></article>
+              </div>
+              <p class="menu__note"><strong>Bakery:</strong> Loaves are available to take home from 5pm until they run out.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-cheese" role="tabpanel" aria-labelledby="tab-cheese" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Cheese</h3><span>03 plates</span></div>
+              <p class="menu__panel-intro">A short board from the Pacific Northwest and a few old favourites from Europe.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Aged sheep's cheese</span><span class="menu-item__dots"></span><span class="menu-item__price">14</span></div><p>Quince, walnut, oat cracker. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Blue &amp; honeycomb</span><span class="menu-item__dots"></span><span class="menu-item__price">16</span></div><p>Pear, toasted sourdough. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Wash-rind &amp; pear</span><span class="menu-item__dots"></span><span class="menu-item__price">15</span></div><p>Bay, candied walnut. <span class="tag">V</span></p></article>
+              </div>
+              <p class="menu__note"><strong>Pairing:</strong> Ask for a glass of something sweet or oxidative. The list goes deeper than it looks.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-dessert" role="tabpanel" aria-labelledby="tab-dessert" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Dessert</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Burnt sugar, smoke and cream. Nothing too polite.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Burnt honey cake</span><span class="menu-item__dots"></span><span class="menu-item__price">14</span></div><p>Buckwheat, crème fraîche, poached pear. <span class="tag tag--sig">S</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Chocolate cremeux</span><span class="menu-item__dots"></span><span class="menu-item__price">15</span></div><p>Smoked sea salt, olive oil, sourdough. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Pear &amp; bay tart</span><span class="menu-item__dots"></span><span class="menu-item__price">13</span></div><p>Vanilla, brown butter. <span class="tag">V</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Affogato</span><span class="menu-item__dots"></span><span class="menu-item__price">10</span></div><p>Espresso, burnt honey ice cream. <span class="tag">V</span><span class="tag">GF</span></p></article>
+              </div>
+              <p class="menu__note"><strong>Nightcap:</strong> Pair dessert with a glass of vermouth or the house amaro. Ask the bar.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-wine" role="tabpanel" aria-labelledby="tab-wine" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Wine</h3><span>05 by the glass</span></div>
+              <p class="menu__panel-intro">Ninety labels, low intervention, a lot of Jura. Ask the floor team what is open tonight.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Skin-contact Riesling</span><span class="menu-item__dots"></span><span class="menu-item__price">16 / 72</span></div><p>Alsace, France. Apricot, tea, a little grip. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Poulsard</span><span class="menu-item__dots"></span><span class="menu-item__price">17 / 78</span></div><p>Jura, France. Light, earthy, very drinkable. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Nero d'Avola</span><span class="menu-item__dots"></span><span class="menu-item__price">15 / 68</span></div><p>Sicily, Italy. Dark fruit, dried herbs, good with lamb. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Chenin Blanc</span><span class="menu-item__dots"></span><span class="menu-item__price">18 / 84</span></div><p>Swartland, South Africa. Stone fruit, salinity. <span class="tag">GF</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">House vermouth</span><span class="menu-item__dots"></span><span class="menu-item__price">10</span></div><p>Marrow blend, orange peel, rosemary, soda.</p></article>
+              </div>
+              <p class="menu__note"><strong>Corkage:</strong> $35 per bottle, maximum two bottles, not available on the tasting menu.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-cocktails" role="tabpanel" aria-labelledby="tab-cocktails" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Cocktails</h3><span>04 plates</span></div>
+              <p class="menu__panel-intro">Spirit-forward, smoke-led and built to sit alongside the fire. Stirred, not shaken.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Smoked old fashioned</span><span class="menu-item__dots"></span><span class="menu-item__price">17</span></div><p>Bourbon, maple, orange, oak smoke. <span class="tag tag--sig">S</span></p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Ember negroni</span><span class="menu-item__dots"></span><span class="menu-item__price">16</span></div><p>Gin, bitter, sweet vermouth, charred orange.</p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Fire &amp; tonic</span><span class="menu-item__dots"></span><span class="menu-item__price">14</span></div><p>Mezcal, grapefruit, chilli, tonic.</p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Clarified milk punch</span><span class="menu-item__dots"></span><span class="menu-item__price">15</span></div><p>Rum, black tea, citrus, milk.</p></article>
+              </div>
+              <p class="menu__note"><strong>At the bar:</strong> The full cocktail list is only available at the bar. Ask for the off-menu smoke show.</p>
+            </div>
+
+            <div class="menu__panel" id="panel-zero" role="tabpanel" aria-labelledby="tab-zero" tabindex="0" hidden>
+              <div class="menu__panel-head"><h3>Zero-Proof</h3><span>03 plates</span></div>
+              <p class="menu__panel-intro">All the ceremony, none of the alcohol. Made with the same care as everything else.</p>
+              <div class="menu__items">
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Verbena tonic</span><span class="menu-item__dots"></span><span class="menu-item__price">9</span></div><p>Lemon verbena, gentian, soda.</p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Roasted pineapple soda</span><span class="menu-item__dots"></span><span class="menu-item__price">8</span></div><p>Vanilla, lime, whey.</p></article>
+                <article class="menu-item"><div class="menu-item__row"><span class="menu-item__name">Coffee &amp; chicory</span><span class="menu-item__dots"></span><span class="menu-item__price">7</span></div><p>Filter, chicory, cream.</p></article>
+              </div>
+              <p class="menu__note"><strong>Good to know:</strong> Every cocktail on the list can be made zero-proof. Just ask.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ STORY ============================ -->
+    <section class="section story s-light" id="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__media" data-reveal="fade">
+          <div class="story__frame" aria-hidden="true"></div>
+          <div class="media media--portrait">
+            <img src="../assets/img/demos/marrow-chef.webp" alt="Chef Maren Voss plating a dish in the dark Marrow kitchen" width="1500" height="2250" loading="lazy" data-parallax="0.06">
+          </div>
+          <div class="story__stamp"><span><b>M</b>Fire / patience<br>Est. 2019</span></div>
+        </div>
+
+        <div class="story__copy">
+          <span class="label">[ 05 — Our approach ]</span>
+          <h2 class="display" id="story-title" data-reveal="mask" style="margin-top:18px">
+            <span class="mask"><span>Fire, patience</span></span>
+            <span class="mask"><span>and good <em>company.</em></span></span>
+          </h2>
+          <p data-reveal style="--d:.08s">
+            Marrow started as a weekly fire dinner in a friend's backyard. We still cook the same way:
+            over coals, with a small team, for people who like to linger.
+          </p>
+          <p data-reveal style="--d:.16s">
+            We work with farms within one hundred miles, buy whole animals, and let the fire decide
+            the edges. The wine list is low-intervention and the room is built to be a little loud.
+          </p>
+          <div class="story__sign" data-reveal style="--d:.22s">
+            <span>Maren Voss</span>
+            <small>Chef &amp; owner<br>Marrow / since 2019</small>
+          </div>
+          <ul class="principles">
+            <li data-reveal style="--d:.06s"><span>01</span><div><strong>Whole ingredients</strong><small>We use the whole animal and the whole vegetable. Nothing precious, nothing wasted.</small></div></li>
+            <li data-reveal style="--d:.12s"><span>02</span><div><strong>Local first</strong><small>Most of what we cook travels less than a day to get here.</small></div></li>
+            <li data-reveal style="--d:.18s"><span>03</span><div><strong>No rush</strong><small>Tables are yours for the evening. Order slowly, stay late.</small></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PRESS / SOURCING ============================ -->
+    <section class="section press" id="press" aria-labelledby="press-title">
+      <div class="container">
+        <div class="press__head">
+          <div>
+            <span class="label">[ 06 — Sourcing &amp; press ]</span>
+            <h2 class="display" id="press-title" data-reveal="mask" style="margin-top:18px">
+              <span class="mask"><span>Sourced with</span></span>
+              <span class="mask"><span><em>intent.</em></span></span>
+            </h2>
+          </div>
+          <p class="lede" data-reveal style="--d:.1s">
+            The fire is the easy part. The work is the farms, the fishers, the growers and the
+            people who bring it all through the back door before service.
+          </p>
+        </div>
+
+        <div class="press__stats" data-reveal>
+          <div class="press__stat"><span class="stat__num"><span data-count="100">0</span><small>MI</small></span><span class="stat__lbl">Sourcing radius</span></div>
+          <div class="press__stat"><span class="stat__num"><span data-count="32">0</span></span><span class="stat__lbl">Farms &amp; growers</span></div>
+          <div class="press__stat"><span class="stat__num"><span data-count="90">0</span></span><span class="stat__lbl">Wine labels</span></div>
+          <div class="press__stat"><span class="stat__num"><span data-count="0">0</span></span><span class="stat__lbl">Gas in the kitchen</span></div>
+        </div>
+
+        <div class="press__quotes">
+          <figure class="press__quote" data-reveal>
+            <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5C6.5 5 4 7.5 4 10.5S6.2 16 9 16c.3 0 .7 0 1-.1-.4 1.8-1.7 3.2-3.5 4l.9 1.6C11 20.1 13 16.3 13 11.4 13 7.8 11.5 5 9.5 5Zm10 0C16.5 5 14 7.5 14 10.5S16.2 16 19 16c.3 0 .7 0 1-.1-.4 1.8-1.7 3.2-3.5 4l.9 1.6C21 20.1 23 16.3 23 11.4 23 7.8 21.5 5 19.5 5Z" fill="currentColor"/></svg>
+            <blockquote>The most exciting fire cooking in the Pacific Northwest right now.</blockquote>
+            <cite>Portland Monthly</cite>
+          </figure>
+          <figure class="press__quote" data-reveal style="--d:.1s">
+            <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5C6.5 5 4 7.5 4 10.5S6.2 16 9 16c.3 0 .7 0 1-.1-.4 1.8-1.7 3.2-3.5 4l.9 1.6C11 20.1 13 16.3 13 11.4 13 7.8 11.5 5 9.5 5Zm10 0C16.5 5 14 7.5 14 10.5S16.2 16 19 16c.3 0 .7 0 1-.1-.4 1.8-1.7 3.2-3.5 4l.9 1.6C21 20.1 23 16.3 23 11.4 23 7.8 21.5 5 19.5 5Z" fill="currentColor"/></svg>
+            <blockquote>A room that feels like a secret and a menu that refuses to play it safe.</blockquote>
+            <cite>Eater PDX</cite>
+          </figure>
+          <figure class="press__quote" data-reveal style="--d:.2s">
+            <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5C6.5 5 4 7.5 4 10.5S6.2 16 9 16c.3 0 .7 0 1-.1-.4 1.8-1.7 3.2-3.5 4l.9 1.6C11 20.1 13 16.3 13 11.4 13 7.8 11.5 5 9.5 5Zm10 0C16.5 5 14 7.5 14 10.5S16.2 16 19 16c.3 0 .7 0 1-.1-.4 1.8-1.7 3.2-3.5 4l.9 1.6C21 20.1 23 16.3 23 11.4 23 7.8 21.5 5 19.5 5Z" fill="currentColor"/></svg>
+            <blockquote>Marrow makes the case for dinner as an event again.</blockquote>
+            <cite>Bon Appétit</cite>
+          </figure>
+        </div>
+
+        <div class="press__logos" data-reveal>
+          <span>Portland Monthly</span>
+          <span>Eater PDX</span>
+          <span>Bon Appétit</span>
+          <span>The Infatuation</span>
+          <span>Kinfolk</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ VISIT ============================ -->
+    <section class="section visit" id="visit" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="s-head">
+          <span class="label">[ 07 — Visit &amp; reservations ]</span>
+          <span class="label" style="color:var(--muted-l)">Two seatings / Wed–Sun</span>
+        </div>
+
+        <div class="visit__grid">
+          <div class="visit__info">
+            <h2 class="display" id="visit-title" data-reveal="mask">
+              <span class="mask"><span>Come sit</span></span>
+              <span class="mask"><span>with <em>us.</em></span></span>
+            </h2>
+
+            <div class="visit__details">
+              <div class="visit__detail" data-reveal>
+                <span>Address</span>
+                <p>214 SE Ash Street<br>Portland, OR 97214</p>
+              </div>
+              <div class="visit__detail" data-reveal style="--d:.08s">
+                <span>Hours</span>
+                <p>Dinner / Wed–Sun, 5pm–late<br>Lunch / Sat–Sun, 11am–2pm</p>
+              </div>
+              <div class="visit__detail" data-reveal style="--d:.16s">
+                <span>Contact</span>
+                <a href="mailto:hello@marrowpdx.com">hello@marrowpdx.com</a>
+              </div>
+              <div class="visit__detail" data-reveal style="--d:.24s">
+                <span>Private dining</span>
+                <a href="mailto:hello@marrowpdx.com?subject=Private%20dining">Enquire about the room</a>
+              </div>
+            </div>
+
+            <div class="visit__actions" data-reveal>
+              <a class="visit-action" href="https://www.google.com/maps/search/?api=1&amp;query=214+SE+Ash+Street+Portland+OR+97214" target="_blank" rel="noopener">
+                <span class="visit-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+                </span>
+                <span><b>Directions</b><small>214 SE Ash Street</small></span>
+                <span class="visit-action__ar" aria-hidden="true">↗</span>
+              </a>
+              <a class="visit-action" href="mailto:hello@marrowpdx.com">
+                <span class="visit-action__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+                </span>
+                <span><b>Email us</b><small>hello@marrowpdx.com</small></span>
+                <span class="visit-action__ar" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="map" data-reveal role="group" aria-label="Map marker showing Marrow at 214 SE Ash Street, Portland">
+              <a class="map__link" href="https://www.google.com/maps/search/?api=1&amp;query=214+SE+Ash+Street+Portland+OR+97214" target="_blank" rel="noopener">Open in Maps <span aria-hidden="true">↗</span></a>
+              <div class="map__grid" aria-hidden="true"></div>
+              <div class="map__road map__road--h" aria-hidden="true"></div>
+              <div class="map__road map__road--v" aria-hidden="true"></div>
+              <div class="map__river" aria-hidden="true"></div>
+              <div class="map__pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              </div>
+              <div class="map__meta"><b>Marrow</b>214 SE Ash St · 45.5221° N, 122.6630° W</div>
+            </div>
+          </div>
+
+          <form class="book" id="book-form" data-email="hello@marrowpdx.com" novalidate>
+            <div class="book__head">
+              <h3>Book a table</h3>
+              <span>02 / Reservation</span>
+            </div>
+            <div class="book__body">
+              <div class="form-row">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="date">Date</label>
+                  <input id="date" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="time">Time</label>
+                  <select id="time" name="time" required>
+                    <option value="">Select</option>
+                    <option>5:00 pm</option>
+                    <option>5:30 pm</option>
+                    <option>6:00 pm</option>
+                    <option>6:30 pm</option>
+                    <option>7:00 pm</option>
+                    <option>7:30 pm</option>
+                    <option>8:00 pm</option>
+                    <option>8:30 pm</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="guests">Guests</label>
+                  <select id="guests" name="guests" required>
+                    <option value="">Select</option>
+                    <option>1 guest</option>
+                    <option>2 guests</option>
+                    <option>3 guests</option>
+                    <option>4 guests</option>
+                    <option>5 guests</option>
+                    <option>6 guests</option>
+                    <option>7+ guests</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="occasion">Occasion <span>(optional)</span></label>
+                  <select id="occasion" name="occasion">
+                    <option value="">Select</option>
+                    <option>Dinner</option>
+                    <option>Birthday</option>
+                    <option>Anniversary</option>
+                    <option>Business</option>
+                    <option>Chef's tasting</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="notes">Anything we should know? <span>(optional)</span></label>
+                <textarea id="notes" name="notes" placeholder="Allergies, occasions, accessibility needs…"></textarea>
+              </div>
+              <div class="book__foot">
+                <button class="btn btn--solid btn--full" type="submit" data-magnetic>Request reservation <span class="ar" aria-hidden="true">↗</span></button>
+                <p class="form-note">This opens your email client with the request pre-filled. We confirm within one working day. For parties of seven or more, email us directly.</p>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Dietary requirements</summary>
+            <p>We adapt most plates for vegetarian and gluten-free diets with 48 hours' notice. Our kitchen handles nuts, shellfish and dairy, so we cannot guarantee an allergen-free environment. Tell us everything when you book.</p>
+          </details>
+          <details>
+            <summary>Corkage &amp; wine</summary>
+            <p>Corkage is $35 per bottle, limited to two bottles per table, and is not available with the chef's tasting menu. Our list runs to ninety low-intervention labels and the floor team is happy to guide you.</p>
+          </details>
+          <details>
+            <summary>Large parties &amp; private dining</summary>
+            <p>The dining room seats twenty-eight. For parties of seven or more, or for a full buyout, email hello@marrowpdx.com and we will send the private dining menu.</p>
+          </details>
+          <details>
+            <summary>What should I wear?</summary>
+            <p>Come as you are. The room is warm, a little loud and built for long evenings. There is no dress code — just an appetite.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="mobile-cta" href="#book-form">
+    <span>Reserve a table<small>Wed–Sun / 5pm–late</small></span>
+    <span class="btn btn--solid">Book <span class="ar" aria-hidden="true">↗</span></span>
+  </a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__giant">
+        <span>Marrow<sup>®</sup></span>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h3>Wood fire / Portland</h3>
+          <p class="footer__blurb">A small dining room, an open flame and a menu that follows the season. Natural wine, good bread, no rush.</p>
+          <form class="newsletter" id="newsletter">
+            <label class="sr-only" for="newsletter-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input id="newsletter-email" name="email" type="email" placeholder="Join the table list" required>
+            <button type="submit">Join <span aria-hidden="true">↗</span></button>
+          </form>
+          <p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="footer__col">
+          <h3>Visit</h3>
+          <span>214 SE Ash Street</span>
+          <span>Portland, OR 97214</span>
+          <a href="mailto:hello@marrowpdx.com">hello@marrowpdx.com</a>
+          <a href="#book-form">Reservations</a>
+        </div>
+
+        <div class="footer__col">
+          <h3>Explore</h3>
+          <a href="#room">The Room</a>
+          <a href="#menu">Menu</a>
+          <a href="#story">Story</a>
+          <a href="#press">Press</a>
+        </div>
+
+        <div class="footer__col">
+          <h3>Follow</h3>
+          <a href="#">Instagram ↗</a>
+          <a href="#">Newsletter ↗</a>
+          <a href="#">Gift cards ↗</a>
+          <a href="#">Private dining ↗</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Marrow. All rights reserved.</span>
+        <span>Wed–Sun / 5pm–late / Portland, Oregon</span>
+        <a href="../index.html#work">Concept by Made For More ↗</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var doc = document.documentElement;
+      var body = document.body;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      /* ---------- Loader ---------- */
+      var loader = document.getElementById("loader");
+      var loaderDone = false;
+      function finishLoad() {
+        if (loaderDone) return;
+        loaderDone = true;
+        body.classList.remove("is-loading");
+        body.classList.add("loaded");
+        if (loader) {
+          loader.classList.add("is-done");
+          window.setTimeout(function () { if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 900);
+        }
+      }
+      var compactViewport = window.innerWidth < 981;
+      var loaderDelay = reduce ? 0 : (compactViewport ? 300 : 550);
+      if (document.readyState !== "loading") {
+        window.setTimeout(finishLoad, loaderDelay);
+      } else {
+        document.addEventListener("DOMContentLoaded", function () {
+          window.setTimeout(finishLoad, loaderDelay);
+        });
+      }
+      window.setTimeout(finishLoad, compactViewport ? 1400 : 3000);
+
+      /* ---------- Header + progress ---------- */
+      var header = document.getElementById("site-header");
+      var progressBar = document.getElementById("progress-bar");
+      var nav = document.getElementById("nav");
+      var toggle = document.querySelector(".menu-toggle");
+      var mobileCta = document.querySelector(".mobile-cta");
+      var formInView = false;
+
+      function updateCtaVisibility() {
+        if (!mobileCta) return;
+        var y = window.scrollY || window.pageYOffset;
+        var showCta = y > window.innerHeight * 0.72 && !body.classList.contains("nav-open") && !formInView;
+        mobileCta.classList.toggle("is-visible", showCta);
+      }
+
+      function onScroll() {
+        var y = window.scrollY || window.pageYOffset;
+        if (header) header.classList.toggle("is-scrolled", y > 36);
+        updateCtaVisibility();
+        if (progressBar) {
+          var max = doc.scrollHeight - window.innerHeight;
+          progressBar.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
+        }
+        updateParallax();
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+
+      var bookFormEl = document.getElementById("book-form");
+      if (bookFormEl && "IntersectionObserver" in window) {
+        var formObserver = new IntersectionObserver(function (entries) {
+          formInView = entries[0].isIntersecting;
+          updateCtaVisibility();
+        }, { threshold: 0 });
+        formObserver.observe(bookFormEl);
+      }
+
+      function closeNav() {
+        if (!toggle || !nav) return;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open menu");
+        nav.classList.remove("is-open");
+        body.classList.remove("nav-open");
+        updateCtaVisibility();
+      }
+      if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+          var open = toggle.getAttribute("aria-expanded") === "true";
+          if (open) return closeNav();
+          toggle.setAttribute("aria-expanded", "true");
+          toggle.setAttribute("aria-label", "Close menu");
+          nav.classList.add("is-open");
+          body.classList.add("nav-open");
+        });
+        nav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", closeNav);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeNav();
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 980) closeNav();
+        });
+      }
+
+      /* ---------- Custom cursor ---------- */
+      if (finePointer && !reduce) {
+        var dot = document.getElementById("cursor-dot");
+        var ring = document.getElementById("cursor-ring");
+        if (dot && ring) {
+          dot.style.display = "block";
+          ring.style.display = "block";
+          body.style.cursor = "none";
+          var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+          var rx = mx, ry = my;
+          document.addEventListener("mousemove", function (e) {
+            mx = e.clientX; my = e.clientY;
+            dot.style.transform = "translate(" + mx + "px," + my + "px) translate(-50%,-50%)";
+          });
+          document.addEventListener("mouseover", function (e) {
+            if (e.target.closest("a, button, [data-cursor]")) ring.classList.add("is-active");
+          });
+          document.addEventListener("mouseout", function (e) {
+            if (e.target.closest("a, button, [data-cursor]")) ring.classList.remove("is-active");
+          });
+          (function cursorLoop() {
+            rx += (mx - rx) * 0.14;
+            ry += (my - ry) * 0.14;
+            ring.style.transform = "translate(" + rx + "px," + ry + "px) translate(-50%,-50%)";
+            window.requestAnimationFrame(cursorLoop);
+          })();
+          document.querySelectorAll("input, textarea, select").forEach(function (field) {
+            field.addEventListener("mouseenter", function () { body.style.cursor = "auto"; dot.style.opacity = 0; ring.style.opacity = 0; });
+            field.addEventListener("mouseleave", function () { body.style.cursor = "none"; dot.style.opacity = 1; ring.style.opacity = 1; });
+          });
+        }
+      }
+
+      /* ---------- Reveals ---------- */
+      var revealItems = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+      if (reduce || !("IntersectionObserver" in window)) {
+        revealItems.forEach(function (item) { item.classList.add("is-in"); });
+      } else {
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+        revealItems.forEach(function (item) { revealObserver.observe(item); });
+      }
+
+      /* ---------- Counters ---------- */
+      var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
+      function animateCounter(el) {
+        var target = parseFloat(el.getAttribute("data-count")) || 0;
+        if (reduce) { el.textContent = String(target); return; }
+        var start = null, duration = 1700;
+        function step(now) {
+          if (start === null) start = now;
+          var p = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (p < 1) window.requestAnimationFrame(step);
+          else el.textContent = String(target);
+        }
+        window.requestAnimationFrame(step);
+      }
+      if ("IntersectionObserver" in window) {
+        var countObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          });
+        }, { threshold: 0.6 });
+        counters.forEach(function (el) { countObserver.observe(el); });
+      } else {
+        counters.forEach(animateCounter);
+      }
+
+      /* ---------- Parallax ---------- */
+      var parallaxItems = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+      var ticking = false;
+      function updateParallax() {
+        if (reduce || !parallaxItems.length) return;
+        if (window.innerWidth < 981) {
+          parallaxItems.forEach(function (el) { el.style.transform = ""; });
+          return;
+        }
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          var vh = window.innerHeight;
+          parallaxItems.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.bottom < -200 || rect.top > vh + 200) return;
+            var speed = parseFloat(el.getAttribute("data-parallax")) || 0;
+            var offset = (rect.top + rect.height / 2 - vh / 2) * -speed;
+            el.style.transform = "translate3d(0," + offset.toFixed(1) + "px,0)";
+          });
+          ticking = false;
+        });
+      }
+      updateParallax();
+
+      /* ---------- Magnetic buttons ---------- */
+      if (finePointer && !reduce) {
+        document.querySelectorAll("[data-magnetic]").forEach(function (el) {
+          el.addEventListener("mousemove", function (e) {
+            var rect = el.getBoundingClientRect();
+            var x = (e.clientX - rect.left - rect.width / 2) * 0.16;
+            var y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+            el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+          });
+          el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+        });
+      }
+
+      /* ---------- Menu tabs ---------- */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll(".menu-tab"));
+      var feature = document.getElementById("menu-feature");
+      var featureImg = document.getElementById("menu-feature-img");
+      var featureLabel = document.getElementById("menu-feature-label");
+      var featureCount = document.getElementById("menu-feature-count");
+      var swapTimer;
+
+      function activateTab(tab, moveFocus) {
+        tabs.forEach(function (item) {
+          var selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          var panel = document.getElementById(item.getAttribute("aria-controls"));
+          if (!panel) return;
+          panel.hidden = !selected;
+          if (selected) {
+            panel.classList.remove("is-in");
+            void panel.offsetWidth;
+            panel.classList.add("is-in");
+            var count = panel.querySelector(".menu__panel-head span");
+            if (featureCount) featureCount.textContent = count ? count.textContent : "";
+          }
+        });
+
+        if (feature && featureImg) {
+          feature.classList.add("is-swapping");
+          window.clearTimeout(swapTimer);
+          swapTimer = window.setTimeout(function () {
+            featureImg.src = tab.getAttribute("data-img") || featureImg.src;
+            featureImg.alt = tab.getAttribute("data-alt") || "";
+            if (featureLabel) featureLabel.textContent = tab.getAttribute("data-label") || "";
+            feature.classList.remove("is-swapping");
+          }, reduce ? 0 : 220);
+        }
+        if (moveFocus) tab.focus();
+
+        if (window.innerWidth < 981) {
+          var list = tab.parentElement;
+          if (list && list.scrollWidth > list.clientWidth) {
+            var tabRect = tab.getBoundingClientRect();
+            var listRect = list.getBoundingClientRect();
+            var target = list.scrollLeft + (tabRect.left - listRect.left) - (list.clientWidth - tab.offsetWidth) / 2;
+            list.scrollTo({ left: Math.max(0, target), behavior: reduce ? "auto" : "smooth" });
+          }
+        }
+      }
+
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () { activateTab(tab, false); });
+        tab.addEventListener("keydown", function (event) {
+          var next = null;
+          if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % tabs.length;
+          if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = tabs.length - 1;
+          if (next === null) return;
+          event.preventDefault();
+          activateTab(tabs[next], true);
+        });
+      });
+
+      var firstPanel = document.getElementById("panel-raw");
+      if (firstPanel) firstPanel.classList.add("is-in");
+
+      /* ---------- Signature swipe indicator ---------- */
+      var sigGrid = document.querySelector(".sig-grid");
+      var sigBars = Array.prototype.slice.call(document.querySelectorAll(".sig-nav__bar i"));
+      if (sigGrid && sigBars.length) {
+        var sigCards = Array.prototype.slice.call(sigGrid.querySelectorAll(".sig"));
+        var sigTicking = false;
+        function updateSigNav() {
+          sigTicking = false;
+          var gridRect = sigGrid.getBoundingClientRect();
+          var center = gridRect.left + gridRect.width / 2;
+          var best = 0, bestDist = Infinity;
+          sigCards.forEach(function (card, index) {
+            var rect = card.getBoundingClientRect();
+            var dist = Math.abs(rect.left + rect.width / 2 - center);
+            if (dist < bestDist) { bestDist = dist; best = index; }
+          });
+          sigBars.forEach(function (bar, index) {
+            bar.classList.toggle("is-active", index === Math.min(best, sigBars.length - 1));
+          });
+        }
+        sigGrid.addEventListener("scroll", function () {
+          if (sigTicking) return;
+          sigTicking = true;
+          window.requestAnimationFrame(updateSigNav);
+        }, { passive: true });
+        updateSigNav();
+      }
+
+      /* ---------- Ember canvas ---------- */
+      var canvas = document.getElementById("embers");
+      if (canvas && !reduce) {
+        var ctx = canvas.getContext("2d");
+        var embers = [];
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var emberCount = window.innerWidth < 760 ? 26 : 54;
+        var running = true;
+
+        function sizeCanvas() {
+          var rect = canvas.getBoundingClientRect();
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function makeEmber(reset) {
+          var w = canvas.clientWidth || window.innerWidth;
+          var h = canvas.clientHeight || window.innerHeight;
+          return {
+            x: Math.random() * w,
+            y: reset ? h + Math.random() * 80 : Math.random() * h,
+            r: 0.5 + Math.random() * 1.9,
+            vy: 0.18 + Math.random() * 0.7,
+            vx: (Math.random() - 0.5) * 0.28,
+            a: 0.12 + Math.random() * 0.5,
+            tw: Math.random() * Math.PI * 2,
+            hot: Math.random()
+          };
+        }
+
+        function resetEmbers() {
+          embers = [];
+          for (var i = 0; i < emberCount; i++) embers.push(makeEmber(false));
+        }
+
+        function drawEmbers() {
+          if (!running) return;
+          var w = canvas.clientWidth || window.innerWidth;
+          var h = canvas.clientHeight || window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+          for (var i = 0; i < embers.length; i++) {
+            var p = embers[i];
+            p.y -= p.vy;
+            p.x += p.vx + Math.sin((p.y + p.tw) * 0.008) * 0.18;
+            p.tw += 0.02;
+            var alpha = p.a * (0.65 + 0.35 * Math.sin(p.tw));
+            if (p.y < -20) {
+              embers[i] = makeEmber(true);
+              continue;
+            }
+            var color = p.hot > 0.7 ? "255,196,120" : p.hot > 0.35 ? "224,113,63" : "201,85,43";
+            ctx.beginPath();
+            ctx.fillStyle = "rgba(" + color + "," + alpha.toFixed(3) + ")";
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+            if (p.r > 1.7) {
+              ctx.beginPath();
+              ctx.fillStyle = "rgba(255,140,80," + (alpha * 0.16).toFixed(3) + ")";
+              ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          window.requestAnimationFrame(drawEmbers);
+        }
+
+        sizeCanvas();
+        resetEmbers();
+        drawEmbers();
+        window.addEventListener("resize", function () { sizeCanvas(); resetEmbers(); });
+        if ("IntersectionObserver" in window) {
+          var heroObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting && !running) { running = true; drawEmbers(); }
+              else if (!entry.isIntersecting) running = false;
+            });
+          }, { threshold: 0 });
+          heroObserver.observe(canvas);
+        }
+      }
+
+      /* ---------- Reservation form ---------- */
+      var dateInput = document.getElementById("date");
+      if (dateInput) {
+        var today = new Date();
+        var iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+        dateInput.min = iso;
+      }
+
+      var occasionSelect = document.getElementById("occasion");
+      document.querySelectorAll("[data-occasion]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (!occasionSelect) return;
+          var wanted = link.getAttribute("data-occasion");
+          for (var i = 0; i < occasionSelect.options.length; i++) {
+            if (occasionSelect.options[i].text === wanted) {
+              occasionSelect.selectedIndex = i;
+              break;
+            }
+          }
+          var field = occasionSelect.closest(".field");
+          if (field) {
+            field.classList.remove("is-prefilled");
+            void field.offsetWidth;
+            field.classList.add("is-prefilled");
+          }
+        });
+      });
+
+      var form = document.getElementById("book-form");
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          var data = new FormData(form);
+          function get(key) { return String(data.get(key) || "").trim(); }
+          var email = form.getAttribute("data-email") || "hello@marrowpdx.com";
+          var subject = "Table request — " + get("date") + " / " + get("guests");
+          var bodyText = [
+            "Name: " + get("name"),
+            "Email: " + get("email"),
+            "Date: " + get("date"),
+            "Time: " + get("time"),
+            "Guests: " + get("guests"),
+            "Occasion: " + (get("occasion") || "—"),
+            "",
+            "Notes:",
+            get("notes") || "—"
+          ].join("\n");
+          var status = document.getElementById("form-status");
+          if (status) status.textContent = "Opening your email client…";
+          window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+        });
+      }
+
+      /* ---------- Newsletter ---------- */
+      var newsletter = document.getElementById("newsletter");
+      if (newsletter) {
+        newsletter.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var input = newsletter.querySelector("input");
+          var status = document.getElementById("newsletter-status");
+          if (!input || !input.checkValidity()) {
+            if (input) input.reportValidity();
+            return;
+          }
+          if (status) status.textContent = "You're on the list. See you by the fire.";
+          newsletter.reset();
+        });
+      }
+
+      /* ---------- Misc ---------- */
+      var year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      onScroll();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { onScroll(); });
+      }
+    })();
+  </script>
+</body>
+</html>
+

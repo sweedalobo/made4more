@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Admin — Made For More</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0907">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/agency.css?v=20261206i">
+  <link rel="stylesheet" href="/assets/css/admin.css?v=20261206i">
+</head>
+<body class="admin-body">
+
+  <!-- Sign in -->
+  <div class="admin-login" id="login-view">
+    <div class="login-card">
+      <div class="login-head">
+        <span class="login-mark" aria-hidden="true">M</span>
+        <span class="admin-kicker">[ Made For More · Admin ]</span>
+      </div>
+      <h1>Sign in.</h1>
+      <p class="login-lede">Reviews and project enquiries from the website appear here in real time.</p>
+      <form id="login-form" novalidate>
+        <label class="admin-label" for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter admin password" required>
+        <button class="login-submit" type="submit">Open dashboard <span aria-hidden="true">↗</span></button>
+        <p class="login-status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="login-help">The password is printed once in the server console, or set with the <code>ADMIN_PASSWORD</code> environment variable.</p>
+      <a class="login-back" href="/">← Back to website</a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="admin-app" id="app-view" hidden>
+    <aside class="admin-rail">
+      <a class="admin-brand" href="/" aria-label="Made For More home">
+        <span class="admin-brand__mark" aria-hidden="true">M</span>
+        <span class="admin-brand__word">Made For More<sup>™</sup></span>
+      </a>
+
+      <nav class="admin-nav" aria-label="Dashboard sections">
+        <button type="button" class="admin-nav__item is-active" data-view="overview">
+          <span class="admin-nav__num">01</span>Overview
+        </button>
+        <button type="button" class="admin-nav__item" data-view="reviews">
+          <span class="admin-nav__num">02</span>Reviews
+          <span class="admin-nav__count" id="nav-reviews">0</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-view="messages">
+          <span class="admin-nav__num">03</span>Messages
+          <span class="admin-nav__count" id="nav-messages">0</span>
+        </button>
+      </nav>
+
+      <div class="admin-rail__foot">
+        <span class="live-chip" id="live-chip"><i aria-hidden="true"></i><span>Live</span></span>
+        <button class="rail-button" type="button" id="logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar__title">
+          <span class="admin-kicker">[ Dashboard ]</span>
+          <h1 id="view-title">Overview</h1>
+        </div>
+        <div class="admin-topbar__actions">
+          <label class="admin-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="admin-search" type="search" placeholder="Search name, service, message…" aria-label="Search submissions">
+          </label>
+          <button class="rail-button" type="button" id="refresh">Refresh</button>
+        </div>
+      </header>
+
+      <p class="admin-banner" id="admin-banner" role="status" aria-live="polite"></p>
+
+      <!-- Overview -->
+      <section class="admin-view is-active" id="view-overview" aria-labelledby="view-title">
+        <div class="stat-grid">
+          <article class="stat-card">
+            <span class="stat-card__label">Reviews received</span>
+            <b class="stat-card__value" id="stat-reviews">0</b>
+            <span class="stat-card__meta" id="stat-reviews-meta">0 published</span>
+          </article>
+          <article class="stat-card stat-card--accent">
+            <span class="stat-card__label">Average rating</span>
+            <b class="stat-card__value" id="stat-average">0.0</b>
+            <span class="stat-card__meta" id="stat-average-meta">No published reviews</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Awaiting approval</span>
+            <b class="stat-card__value" id="stat-pending">0</b>
+            <span class="stat-card__meta">Publish from the Reviews tab</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-card__label">Project enquiries</span>
+            <b class="stat-card__value" id="stat-enquiries">0</b>
+            <span class="stat-card__meta" id="stat-enquiries-meta">0 new</span>
+          </article>
+        </div>
+
+        <div class="overview-grid">
+          <article class="panel">
+            <div class="panel__head">
+              <h2>Latest reviews</h2>
+              <button class="panel__link" type="button" data-go="reviews">View all ↗</button>
+            </div>
+            <div class="mini-list" id="overview-reviews"></div>
+          </article>
+          <article class="panel">
+            <div class="panel__head">
+              <h2>Latest enquiries</h2>
+              <button class="panel__link" type="button" data-go="messages">View all ↗</button>
+            </div>
+            <div class="mini-list" id="overview-messages"></div>
+          </article>
+        </div>
+
+        <article class="panel admin-help">
+          <div class="panel__head">
+            <h2>How this dashboard works</h2>
+            <span class="item-card__time" id="last-updated">—</span>
+          </div>
+          <div class="admin-help__grid">
+            <div>
+              <span class="admin-kicker">Realtime</span>
+              <strong>Server-Sent Events</strong>
+              <p>New reviews and enquiries appear instantly while this page is open. The green dot means the live connection is active.</p>
+            </div>
+            <div>
+              <span class="admin-kicker">Storage</span>
+              <strong>data/store.json</strong>
+              <p>Every submission is saved to this file. Back it up, and attach a persistent disk when you deploy.</p>
+            </div>
+            <div>
+              <span class="admin-kicker">Public reviews</span>
+              <strong>Approved only</strong>
+              <p>Reviews stay private until you approve them. Approved reviews appear on the website automatically.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Reviews -->
+      <section class="admin-view" id="view-reviews" hidden>
+        <div class="admin-toolbar">
+          <div class="filter-chips" id="review-filters" role="group" aria-label="Filter reviews">
+            <button type="button" class="is-active" data-filter="all">All</button>
+            <button type="button" data-filter="pending">Pending</button>
+            <button type="button" data-filter="published">Published</button>
+          </div>
+          <button class="rail-button" type="button" id="export-reviews">Export CSV</button>
+        </div>
+        <div class="item-grid" id="review-list"></div>
+      </section>
+
+      <!-- Messages -->
+      <section class="admin-view" id="view-messages" hidden>
+        <div class="admin-toolbar">
+          <div class="filter-chips" id="message-filters" role="group" aria-label="Filter enquiries">
+            <button type="button" class="is-active" data-filter="all">All</button>
+            <button type="button" data-filter="new">New</button>
+            <button type="button" data-filter="in-progress">In progress</button>
+            <button type="button" data-filter="done">Done</button>
+          </div>
+          <button class="rail-button" type="button" id="export-enquiries">Export CSV</button>
+        </div>
+        <div class="item-grid" id="message-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/assets/js/admin.js?v=20261206i" defer></script>
+</body>
+</html>

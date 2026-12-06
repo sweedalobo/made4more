@@ -1,0 +1,14 @@
+{
+  "name": "made-for-more",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Made For More — website design studio site with a realtime admin dashboard.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

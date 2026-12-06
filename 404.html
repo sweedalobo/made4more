@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>404 — Made For More</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f0e4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/agency.css">
+  <link rel="stylesheet" href="assets/css/madeformore.css">
+  <style>
+    .err-page { position: relative; overflow: hidden; padding: clamp(42px, 7vw, 92px) 0 clamp(52px, 8vw, 110px); }
+    .err-grid { display: grid; gap: 38px; align-items: center; }
+    .err-copy .mono { color: var(--clay); }
+    .err-title {
+      margin-top: 24px; max-width: 11ch;
+      font-family: var(--display); font-size: clamp(2.9rem, 9.2vw, 6.4rem);
+      font-weight: 600; letter-spacing: -.07em; line-height: .9;
+    }
+    .err-title em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--clay); letter-spacing: -.02em; }
+    .err-lede { max-width: 45ch; margin-top: 22px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+    .err-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .err-art {
+      position: relative; display: grid; place-items: center; min-height: 310px;
+      border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(185,84,58,.12), transparent 58%), var(--paper-2);
+    }
+    .err-art::before, .err-art::after {
+      content: ""; position: absolute; border-radius: 50%;
+      border: 1px solid rgba(18,16,12,.16);
+    }
+    .err-art::before { inset: 12%; }
+    .err-art::after { inset: 23%; border-color: rgba(185,84,58,.4); }
+    .err-number {
+      position: relative; z-index: 1;
+      font-family: var(--serif); font-size: clamp(7rem, 23vw, 13rem);
+      line-height: .7; letter-spacing: -.06em; color: var(--clay);
+      transform: rotate(-6deg);
+    }
+    .err-art__label {
+      position: absolute; left: 18px; bottom: 16px; z-index: 2;
+      font-family: var(--mono); font-size: 8px; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .err-art__dot {
+      position: absolute; right: 18px; top: 18px; width: 9px; height: 9px;
+      border-radius: 50%; background: var(--clay);
+    }
+    .err-footer { padding: 25px 0 calc(25px + env(safe-area-inset-bottom, 0px)); background: var(--forest-2); color: var(--paper); }
+    .err-footer__inner { display: flex; flex-direction: column; gap: 9px; font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: rgba(244,241,232,.5); }
+    .err-footer__inner a { color: var(--paper); }
+    .err-footer__inner a:hover { color: var(--clay-2); }
+    @media (min-width: 720px) {
+      .err-grid { grid-template-columns: 1.12fr .88fr; gap: 56px; }
+      .err-art { min-height: 470px; }
+      .err-footer__inner { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    @media (max-width: 359px) {
+      .brand { gap: 0; }
+      .brand__mark { display: none; }
+      .brand__word { font-size: 1.2rem; white-space: nowrap; letter-spacing: -.06em; }
+      .brand__word sup { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="Made For More, back to homepage">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__word">Made For More<sup>™</sup></span>
+      </a>
+      <div class="header__actions">
+        <a class="btn btn--ink btn--sm" href="index.html">Back home <span class="ar" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="err-page">
+    <div class="container err-grid">
+      <div class="err-copy">
+        <span class="mono">[ Error / 404 ]</span>
+        <h1 class="err-title">This page isn't <em>part of the story.</em></h1>
+        <p class="err-lede">The address may have moved, changed, or never existed. The studio is still here — and the good work is one click away.</p>
+        <div class="err-actions">
+          <a class="btn btn--ink" href="index.html">Back to Made For More <span class="ar" aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="index.html#contact">Start a project <span class="ar" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="err-art" aria-hidden="true">
+        <span class="err-number">404</span>
+        <span class="err-art__dot"></span>
+        <span class="err-art__label">Page not found / Try the homepage</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="err-footer">
+    <div class="container err-footer__inner">
+      <span>Made For More™ / Independent creative studio</span>
+      <a href="mailto:sweedal5479@gmail.com">sweedal5479@gmail.com</a>
+      <span>© 2026 Made For More</span>
+    </div>
+  </footer>
+</body>
+</html>
